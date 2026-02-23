@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockchainExplorer - Mining</title>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <hr>
+    <nav>
+        <b>&#x1F517; BlockchainExplorer</b> &nbsp;|&nbsp;
+        <a href="index.html">Home</a> &nbsp;|&nbsp;
+        <a href="history.html">History</a> &nbsp;|&nbsp;
+        <a href="how-it-works.html">How It Works</a> &nbsp;|&nbsp;
+        <a href="cryptocurrencies.html">Cryptocurrencies</a> &nbsp;|&nbsp;
+        <a href="mining.html">Mining</a> &nbsp;|&nbsp;
+        <a href="wallet.html">Wallets</a> &nbsp;|&nbsp;
+        <a href="glossary.html">Glossary</a> &nbsp;|&nbsp;
+        <a href="gallery.html">Gallery</a> &nbsp;|&nbsp;
+        <a href="quiz.html">Quiz</a> &nbsp;|&nbsp;
+        <a href="contact.html">Contact</a>
+    </nav>
+    <hr>
+
+    <!-- HEADER -->
+    <header>
+        <h1>&#x26CF; Blockchain Mining</h1>
+        <p>
+            <b>Mining</b> is the process by which new transactions are verified and added to
+            the blockchain, and new coins are created. It&rsquo;s the <em>backbone</em>
+            of Proof of Work blockchains like Bitcoin.
+        </p>
+    </header>
+
+    <br>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav>
+        <h2>&#x1F4CB; On This Page</h2>
+        <ul>
+            <li><a href="#what-is-mining">What is Mining?</a></li>
+            <li><a href="#how-mining-works">How Mining Works Step-by-Step</a></li>
+            <li><a href="#mining-hardware">Mining Hardware Evolution</a></li>
+            <li><a href="#mining-pools">Mining Pools</a></li>
+            <li><a href="#mining-rewards">Mining Rewards &amp; Economics</a></li>
+            <li><a href="#energy-debate">The Energy Debate</a></li>
+            <li><a href="#pos-alternative">The Proof of Stake Alternative</a></li>
+        </ul>
+    </nav>
+
+    <br>
+    <hr>
+
+    <!-- WHAT IS MINING -->
+    <section id="what-is-mining">
+        <h2>&#x1F4A1; What is Mining?</h2>
+
+        <p>
+            Despite the name, cryptocurrency mining has nothing to do with pickaxes or caves!
+            <b>Mining</b> is the process of using <em>computer power</em> to:
+        </p>
+
+        <ol>
+            <li><b>Validate</b> pending transactions</li>
+            <li><b>Bundle</b> them into a new block</li>
+            <li><b>Solve a cryptographic puzzle</b> to earn the right to add the block</li>
+            <li><b>Receive a reward</b> in cryptocurrency</li>
+        </ol>
+
+        <blockquote>
+            <p>
+                <em>&ldquo;Think of mining like a giant, global math competition. Thousands of
+                computers race to solve a puzzle. The winner gets to add the next page
+                to the ledger and earns a prize.&rdquo;</em>
+            </p>
+        </blockquote>
+
+        <!-- ADD IMAGE: Illustration of a mining rig or mining concept -->
+        <!-- Save as "images/mining-concept.jpeg" -->
+        <figure>
+            <img loading="lazy" src="images/mining-concept.jpeg" alt="Illustration showing the concept of cryptocurrency mining with computers solving puzzles" width="550" height="350">
+            <figcaption><small>Figure: Cryptocurrency mining concept</small></figcaption>
+        </figure>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- HOW MINING WORKS -->
+    <section id="how-mining-works">
+        <h2>&#x2699; How Mining Works &ndash; Step by Step</h2>
+
+        <h3>Step 1: Transactions Enter the Mempool</h3>
+        <p>
+            When users send cryptocurrency, their transactions go into a waiting area called
+            the <b>mempool</b> (memory pool). Miners pick transactions from here.
+        </p>
+
+        <h3>Step 2: Miner Builds a Candidate Block</h3>
+        <p>
+            The miner selects transactions (usually prioritizing those with higher fees) and
+            assembles them into a <b>candidate block</b>. The block includes:
+        </p>
+        <ul>
+            <li>Selected transactions</li>
+            <li>The previous block&rsquo;s hash</li>
+            <li>A timestamp</li>
+            <li>A <b>nonce</b> (a number the miner will adjust)</li>
+        </ul>
+
+        <h3>Step 3: The Puzzle &ndash; Finding the Right Hash</h3>
+        <p>
+            The miner must find a hash for the block that starts with a certain number of
+            <b>leading zeros</b>. This is controlled by the <em>difficulty target</em>.
+        </p>
+
+        <p>For example, the miner needs to find a hash that looks like:</p>
+        <pre>
+Target:  00000000000000000007a2b3...  (must start with many zeros)
+
+Attempt 1: nonce = 0     → hash = 8f3a2b1c...  &#x274C; (doesn't start with enough zeros)
+Attempt 2: nonce = 1     → hash = 4e7c9d2f...  &#x274C; (nope)
+Attempt 3: nonce = 2     → hash = a1b2c3d4...  &#x274C; (nope)
+...
+Attempt 4,291,842: nonce = 4291841
+    → hash = 0000000000000000000712f4...  &#x2705; FOUND IT!
+        </pre>
+
+        <p>
+            The miner keeps changing the <b>nonce</b> and recalculating the hash until they find
+            one that meets the difficulty requirement. This requires <mark>trillions of attempts</mark>!
+        </p>
+
+        <h3>Step 4: Block is Broadcast</h3>
+        <p>
+            Once a miner finds a valid hash, they broadcast the new block to the network.
+            Other nodes <b>verify</b> that the hash is correct and the transactions are valid.
+        </p>
+
+        <h3>Step 5: Block is Added &amp; Reward is Paid</h3>
+        <p>
+            If the network accepts the block, it&rsquo;s permanently added to the chain.
+            The successful miner receives the <b>block reward</b> (currently 3.125 BTC for Bitcoin)
+            plus all the <b>transaction fees</b> from the included transactions.
+        </p>
+
+        <!-- ADD IMAGE: Flowchart showing the mining process -->
+        <!-- Save as "images/mining-process.jpeg" -->
+        <img src="images/mining-process.jpeg" alt="Flowchart illustrating the 5 steps of the mining process" width="600" height="350">
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- MINING HARDWARE -->
+    <section id="mining-hardware">
+        <h2>&#x1F4BB; Mining Hardware Evolution</h2>
+
+        <p>
+            Mining hardware has evolved dramatically since Bitcoin&rsquo;s early days:
+        </p>
+
+        <table border="1" cellpadding="8" cellspacing="0" summary="Evolution of mining hardware">
+            <caption><b>Mining Hardware Through the Ages</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Era</th>
+                    <th scope="col">Hardware</th>
+                    <th scope="col">Hash Rate</th>
+                    <th scope="col">Power Usage</th>
+                    <th scope="col">Era Years</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>&#x1F4BB; <b>CPU Mining</b></td>
+                    <td>Regular computer processors</td>
+                    <td>~10 MH/s</td>
+                    <td>Low</td>
+                    <td>2009&ndash;2010</td>
+                </tr>
+                <tr>
+                    <td>&#x1F3AE; <b>GPU Mining</b></td>
+                    <td>Graphics cards (gaming GPUs)</td>
+                    <td>~800 MH/s</td>
+                    <td>Medium</td>
+                    <td>2010&ndash;2013</td>
+                </tr>
+                <tr>
+                    <td>&#x26A1; <b>FPGA Mining</b></td>
+                    <td>Field-Programmable Gate Arrays</td>
+                    <td>~1 GH/s</td>
+                    <td>Medium</td>
+                    <td>2011&ndash;2013</td>
+                </tr>
+                <tr>
+                    <td>&#x1F525; <b>ASIC Mining</b></td>
+                    <td>Application-Specific Integrated Circuits</td>
+                    <td>~100+ TH/s</td>
+                    <td>High</td>
+                    <td>2013&ndash;present</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <small>
+                <b>MH/s</b> = Mega hashes per second &nbsp;|&nbsp;
+                <b>GH/s</b> = Giga hashes per second &nbsp;|&nbsp;
+                <b>TH/s</b> = Tera hashes per second
+            </small>
+        </p>
+
+        <!-- ADD IMAGE: Photo collage showing different mining hardware (CPU, GPU, ASIC) -->
+        <!-- Save as "images/mining-hardware.jpeg" -->
+        <figure>
+            <img src="images/mining-hardware.jpeg" alt="Comparison of mining hardware: CPU, GPU, and ASIC miners" width="600" height="300">
+            <figcaption><small>Figure: From CPUs to ASICs &ndash; the evolution of mining hardware</small></figcaption>
+        </figure>
+
+        <details>
+            <summary><b>&#x1F4A1; What is an ASIC?</b></summary>
+            <p>
+                An <b><abbr title="Application-Specific Integrated Circuit">ASIC</abbr></b> is
+                a microchip designed for <em>one specific task</em>&mdash;in this case, mining
+                cryptocurrency. Unlike a CPU or GPU that can do many things, an ASIC does only
+                one thing but does it <strong>incredibly fast</strong>. A single modern ASIC
+                can perform over <b>100 trillion hash calculations per second</b>!
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- MINING POOLS -->
+    <section id="mining-pools">
+        <h2>&#x1F465; Mining Pools</h2>
+
+        <p>
+            As mining became more competitive, individual miners found it nearly impossible
+            to win the block reward alone. The solution? <b>Mining pools</b>!
+        </p>
+
+        <h3>How Mining Pools Work</h3>
+        <ol>
+            <li>Miners <b>join a pool</b> and combine their computing power</li>
+            <li>The pool works together to <b>solve blocks faster</b></li>
+            <li>When the pool finds a block, the reward is <b>split among all members</b></li>
+            <li>Each miner receives a share <b>proportional to their contributed hash power</b></li>
+        </ol>
+
+        <h3>Solo Mining vs Pool Mining</h3>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th scope="col">Aspect</th>
+                    <th scope="col">Solo Mining</th>
+                    <th scope="col">Pool Mining</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Chance of reward</b></td>
+                    <td>Very low (but full reward if lucky)</td>
+                    <td>Regular small payouts</td>
+                </tr>
+                <tr>
+                    <td><b>Required hardware</b></td>
+                    <td>Massive (impractical for most)</td>
+                    <td>Can start with less</td>
+                </tr>
+                <tr>
+                    <td><b>Income stability</b></td>
+                    <td>Highly unpredictable</td>
+                    <td>Steady and predictable</td>
+                </tr>
+                <tr>
+                    <td><b>Fees</b></td>
+                    <td>None</td>
+                    <td>Pool charges 1-3% fee</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Major Mining Pools (Bitcoin)</h3>
+        <ul>
+            <li><b>Foundry USA</b> &ndash; Largest Bitcoin mining pool</li>
+            <li><b>AntPool</b> &ndash; Operated by Bitmain</li>
+            <li><b>F2Pool</b> &ndash; One of the oldest pools</li>
+            <li><b>ViaBTC</b> &ndash; Multi-coin mining pool</li>
+            <li><b>Binance Pool</b> &ndash; Run by the Binance exchange</li>
+        </ul>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- REWARDS & ECONOMICS -->
+    <section id="mining-rewards">
+        <h2>&#x1F4B0; Mining Rewards &amp; Economics</h2>
+
+        <p>Miners earn money from two sources:</p>
+
+        <dl>
+            <dt><b>1. Block Reward</b></dt>
+            <dd>
+                New coins are created with each block. For Bitcoin, this reward
+                <a href="cryptocurrencies.html#bitcoin">halves every ~4 years</a>.
+                Currently: <b>3.125 BTC per block</b> (since April 2024).
+            </dd>
+
+            <dt><b>2. Transaction Fees</b></dt>
+            <dd>
+                Users pay fees to have their transactions included in a block.
+                Higher fees = higher priority. Miners collect all fees in their block.
+            </dd>
+        </dl>
+
+        <h3>Mining Profitability Factors</h3>
+        <table border="1" cellpadding="6" cellspacing="0">
+            <thead>
+                <tr>
+                    <th scope="col">Factor</th>
+                    <th scope="col">Impact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Electricity cost</b></td>
+                    <td>The biggest expense &ndash; cheaper power = more profit</td>
+                </tr>
+                <tr>
+                    <td><b>Hardware efficiency</b></td>
+                    <td>Better ASICs use less power per hash</td>
+                </tr>
+                <tr>
+                    <td><b>Bitcoin price</b></td>
+                    <td>Higher price = more value per block reward</td>
+                </tr>
+                <tr>
+                    <td><b>Network difficulty</b></td>
+                    <td>More miners = harder puzzles = less chance of winning</td>
+                </tr>
+                <tr>
+                    <td><b>Cooling costs</b></td>
+                    <td>Mining hardware generates significant heat</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <details>
+            <summary><b>&#x1F4A1; What is Mining Difficulty?</b></summary>
+            <p>
+                The Bitcoin network automatically adjusts how hard the mining puzzle is
+                every <b>2,016 blocks</b> (~2 weeks). If miners are finding blocks too fast
+                (under 10 minutes average), difficulty <em>increases</em>. If too slow, it
+                <em>decreases</em>. This ensures blocks are found roughly every 10 minutes,
+                regardless of how much computing power is on the network.
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ENERGY DEBATE -->
+    <section id="energy-debate">
+        <h2>&#x26A1; The Energy Debate</h2>
+
+        <p>
+            One of the biggest criticisms of Proof of Work mining is its <b>energy consumption</b>.
+            Bitcoin mining uses more electricity than <em>some entire countries</em>.
+        </p>
+
+        <h3>Bitcoin Energy Consumption</h3>
+        <table border="1" cellpadding="6" cellspacing="0">
+            <caption><b>Bitcoin vs Country Energy Use (Annual)</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Entity</th>
+                    <th scope="col">Annual Energy Use (TWh)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>&#x1F1F3;&#x1F1F4; Norway</td>
+                    <td>~124 TWh</td>
+                </tr>
+                <tr>
+                    <td>&#x26CF; <b>Bitcoin Network</b></td>
+                    <td><b>~150 TWh</b></td>
+                </tr>
+                <tr>
+                    <td>&#x1F1E6;&#x1F1F7; Argentina</td>
+                    <td>~130 TWh</td>
+                </tr>
+                <tr>
+                    <td>&#x1F1F3;&#x1F1F1; Netherlands</td>
+                    <td>~110 TWh</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Arguments For &amp; Against</h3>
+
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th scope="col">&#x2705; Arguments For Mining</th>
+                    <th scope="col">&#x274C; Arguments Against Mining</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Securing a trillion-dollar network</td>
+                    <td>Enormous carbon footprint</td>
+                </tr>
+                <tr>
+                    <td>Incentivizes renewable energy</td>
+                    <td>E-waste from outdated hardware</td>
+                </tr>
+                <tr>
+                    <td>Uses otherwise wasted energy</td>
+                    <td>Drives up energy costs locally</td>
+                </tr>
+                <tr>
+                    <td>Most decentralized consensus method</td>
+                    <td>More efficient alternatives exist (PoS)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- PROOF OF STAKE -->
+    <section id="pos-alternative">
+        <h2>&#x1F331; The Proof of Stake Alternative</h2>
+
+        <p>
+            <b>Proof of Stake (PoS)</b> is an alternative consensus mechanism that
+            doesn&rsquo;t require mining at all. Instead of solving puzzles, validators
+            <em>lock up (stake)</em> their coins as collateral.
+        </p>
+
+        <h3>How Staking Works</h3>
+        <ol>
+            <li>Validators deposit cryptocurrency as a <b>&ldquo;stake&rdquo;</b></li>
+            <li>The network randomly selects a validator to create the next block</li>
+            <li>Validators with <b>more coins staked</b> have a higher chance of being selected</li>
+            <li>If a validator tries to cheat, their stake is <b>&ldquo;slashed&rdquo;</b> (destroyed)</li>
+            <li>Honest validators earn <b>staking rewards</b></li>
+        </ol>
+
+        <p>
+            Learn more about consensus mechanisms on our
+            <a href="how-it-works.html#consensus">How It Works</a> page.
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- PAGE NAVIGATION -->
+    <p>
+        <a href="cryptocurrencies.html">&larr; Previous: Cryptocurrencies</a> &nbsp;|&nbsp;
+        <a href="wallet.html">Next: Wallets &rarr;</a>
+    </p>
+
+    <!-- FOOTER -->
+    <footer>
+        <hr>
+        <p>
+            <small>
+                &copy; 2026 BlockchainExplorer | Created for educational purposes only<br>
+                <a href="index.html">Home</a> |
+                <a href="history.html">History</a> |
+                <a href="how-it-works.html">How It Works</a> |
+                <a href="cryptocurrencies.html">Cryptocurrencies</a> |
+                <a href="mining.html">Mining</a> |
+                <a href="wallet.html">Wallets</a> |
+                <a href="glossary.html">Glossary</a> |
+                <a href="gallery.html">Gallery</a> |
+                <a href="quiz.html">Quiz</a> |
+                <a href="contact.html">Contact</a>
+                <br><a href="#">&#x2B06; Back to Top</a>
+            </small>
+        </p>
+    </footer>
+
+</body>
+</html>

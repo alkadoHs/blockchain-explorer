@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockchainExplorer - Wallets</title>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <hr>
+    <nav>
+        <b>&#x1F517; BlockchainExplorer</b> &nbsp;|&nbsp;
+        <a href="index.html">Home</a> &nbsp;|&nbsp;
+        <a href="history.html">History</a> &nbsp;|&nbsp;
+        <a href="how-it-works.html">How It Works</a> &nbsp;|&nbsp;
+        <a href="cryptocurrencies.html">Cryptocurrencies</a> &nbsp;|&nbsp;
+        <a href="mining.html">Mining</a> &nbsp;|&nbsp;
+        <a href="wallet.html">Wallets</a> &nbsp;|&nbsp;
+        <a href="glossary.html">Glossary</a> &nbsp;|&nbsp;
+        <a href="gallery.html">Gallery</a> &nbsp;|&nbsp;
+        <a href="quiz.html">Quiz</a> &nbsp;|&nbsp;
+        <a href="contact.html">Contact</a>
+    </nav>
+    <hr>
+
+    <!-- HEADER -->
+    <header>
+        <h1>&#x1F4BC; Crypto Wallets</h1>
+        <p>
+            A <b>cryptocurrency wallet</b> is a tool that allows you to <em>store, send,
+            and receive</em> digital currencies. Despite the name, wallets don&rsquo;t
+            actually store your coins&mdash;they store your <u>private keys</u>.
+        </p>
+    </header>
+
+    <br>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav>
+        <h2>&#x1F4CB; On This Page</h2>
+        <ul>
+            <li><a href="#keys">Public Keys &amp; Private Keys</a></li>
+            <li><a href="#types">Types of Wallets</a></li>
+            <li><a href="#hot-vs-cold">Hot Wallets vs Cold Wallets</a></li>
+            <li><a href="#seed-phrase">Seed Phrases</a></li>
+            <li><a href="#security-tips">Wallet Security Tips</a></li>
+            <li><a href="#popular-wallets">Popular Wallets</a></li>
+        </ul>
+    </nav>
+
+    <br>
+    <hr>
+
+    <!-- KEYS -->
+    <section id="keys">
+        <h2>&#x1F511; Public Keys &amp; Private Keys</h2>
+
+        <p>
+            Every crypto wallet uses a pair of <b>cryptographic keys</b>. Understanding
+            these is <mark>critical</mark> to understanding how wallets work.
+        </p>
+
+        <table border="1" cellpadding="8" cellspacing="0">
+            <caption><b>Public Key vs Private Key</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">&#x1F513; Public Key</th>
+                    <th scope="col">&#x1F512; Private Key</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>What is it?</b></td>
+                    <td>Your wallet &ldquo;address&rdquo;</td>
+                    <td>Your secret password to the wallet</td>
+                </tr>
+                <tr>
+                    <td><b>Who can see it?</b></td>
+                    <td>Anyone &ndash; it&rsquo;s public!</td>
+                    <td><b>Only you!</b> Never share it!</td>
+                </tr>
+                <tr>
+                    <td><b>Analogy</b></td>
+                    <td>Your email address</td>
+                    <td>Your email password</td>
+                </tr>
+                <tr>
+                    <td><b>Another analogy</b></td>
+                    <td>Your bank account number</td>
+                    <td>Your PIN code</td>
+                </tr>
+                <tr>
+                    <td><b>Used to</b></td>
+                    <td>Receive cryptocurrency</td>
+                    <td>Send (authorize) cryptocurrency</td>
+                </tr>
+                <tr>
+                    <td><b>Example format</b></td>
+                    <td><code>1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</code></td>
+                    <td><code>5HueCGU8rMjxEXx... (kept secret!)</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <blockquote>
+            <p>
+                <em>&ldquo;Not your keys, not your coins.&rdquo;</em>
+            </p>
+            <cite>&mdash; A popular saying in the crypto community</cite>
+        </blockquote>
+
+        <p>
+            This means: if someone else holds your private keys (like an exchange),
+            they technically <b>control your crypto</b>. True ownership means
+            holding your own private keys.
+        </p>
+
+        <!-- ADD IMAGE: Diagram showing how public/private keys work together -->
+        <!-- Save as "images/keys-diagram.jpeg" -->
+        <figure>
+            <img loading="lazy" src="images/keys-diagram.jpeg" alt="Diagram showing how public and private keys work together to secure transactions" width="550" height="300">
+            <figcaption><small>Figure: How public and private keys work together</small></figcaption>
+        </figure>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- TYPES OF WALLETS -->
+    <section id="types">
+        <h2>&#x1F4F1; Types of Wallets</h2>
+
+        <p>There are several types of cryptocurrency wallets, each with pros and cons:</p>
+
+        <h3>1. Software Wallets (Apps)</h3>
+        <dl>
+            <dt><b>&#x1F4F1; Mobile Wallet</b></dt>
+            <dd>
+                An app on your smartphone. Convenient for everyday transactions.
+                <br>Examples: <em>Trust Wallet, MetaMask Mobile, Coinbase Wallet</em>
+            </dd>
+
+            <dt><b>&#x1F4BB; Desktop Wallet</b></dt>
+            <dd>
+                Software installed on your computer. More secure than mobile but less portable.
+                <br>Examples: <em>Exodus, Electrum, Atomic Wallet</em>
+            </dd>
+
+            <dt><b>&#x1F310; Web Wallet</b></dt>
+            <dd>
+                Accessed through a web browser. Most convenient but least secure.
+                <br>Examples: <em>MetaMask (browser extension), Blockchain.com</em>
+            </dd>
+        </dl>
+
+        <h3>2. Hardware Wallets (Physical Devices)</h3>
+        <p>
+            A <b>hardware wallet</b> is a physical device (like a USB stick) that stores
+            your private keys <em>offline</em>. This is the <mark>most secure</mark> option
+            for storing large amounts of crypto.
+        </p>
+
+        <!-- ADD IMAGE: Photo of a hardware wallet device (Ledger or Trezor style) -->
+        <!-- Save as "images/hardware-wallet.jpeg" -->
+        <img loading="lazy" src="images/hardware-wallet.jpeg" alt="A hardware wallet device for storing cryptocurrency offline" width="400" height="250">
+
+        <p>Popular hardware wallets:</p>
+        <ul>
+            <li><b>Ledger Nano S / Nano X</b></li>
+            <li><b>Trezor Model T / Safe 3</b></li>
+        </ul>
+
+        <h3>3. Paper Wallets</h3>
+        <p>
+            A <b>paper wallet</b> is simply your public and private keys <em>printed on paper</em>.
+            It&rsquo;s completely offline (no hacking possible!), but it can be lost, stolen,
+            or damaged.
+        </p>
+
+        <pre>
+=================================================
+  YOUR BITCOIN PAPER WALLET
+=================================================
+  Public Address:
+  1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2
+
+  Private Key:
+  5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ
+=================================================
+  *** KEEP THIS SAFE! ANYONE WITH THE PRIVATE
+  KEY CAN ACCESS YOUR FUNDS! ***
+=================================================
+        </pre>
+
+        <h3>4. Exchange Wallets (Custodial)</h3>
+        <p>
+            When you buy crypto on an exchange (like Coinbase or Binance), they hold
+            your keys for you. This is <b>custodial</b>&mdash;they control your crypto.
+            Convenient, but risky if the exchange gets hacked.
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- HOT VS COLD -->
+    <section id="hot-vs-cold">
+        <h2>&#x1F525; Hot Wallets vs &#x2744; Cold Wallets</h2>
+
+        <table border="1" cellpadding="8" cellspacing="0">
+            <caption><b>Hot vs Cold Wallet Comparison</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">&#x1F525; Hot Wallet</th>
+                    <th scope="col">&#x2744; Cold Wallet</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Connection</b></td>
+                    <td>Connected to the internet</td>
+                    <td>Offline (no internet)</td>
+                </tr>
+                <tr>
+                    <td><b>Examples</b></td>
+                    <td>MetaMask, Trust Wallet, Exchange wallets</td>
+                    <td>Ledger, Trezor, Paper wallets</td>
+                </tr>
+                <tr>
+                    <td><b>Security</b></td>
+                    <td>Lower (vulnerable to hacks)</td>
+                    <td>Higher (immune to online attacks)</td>
+                </tr>
+                <tr>
+                    <td><b>Convenience</b></td>
+                    <td>Very convenient for quick transactions</td>
+                    <td>Less convenient (requires physical device)</td>
+                </tr>
+                <tr>
+                    <td><b>Best for</b></td>
+                    <td>Small amounts, daily use</td>
+                    <td>Large amounts, long-term storage</td>
+                </tr>
+                <tr>
+                    <td><b>Analogy</b></td>
+                    <td>Wallet in your pocket</td>
+                    <td>Safe deposit box at a bank</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <b>&#x1F4A1; Best practice:</b> Use a <em>hot wallet</em> for spending money
+            (like your physical wallet), and a <em>cold wallet</em> for savings
+            (like a bank vault).
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- SEED PHRASE -->
+    <section id="seed-phrase">
+        <h2>&#x1F331; Seed Phrases (Recovery Phrases)</h2>
+
+        <p>
+            A <b>seed phrase</b> (also called a <em>recovery phrase</em> or <em>mnemonic phrase</em>)
+            is a set of <mark>12 or 24 random words</mark> that can be used to restore your
+            wallet if you lose access to it.
+        </p>
+
+        <h3>Example Seed Phrase (12 words)</h3>
+        <pre>
+ 1. abandon    5. crystal    9.  marble
+ 2. ability    6. daring    10. narrow
+ 3. blanket    7. expand    11. oxygen
+ 4. catalog    8. fossil    12. puzzle
+        </pre>
+
+        <p><b>&#x26A0; WARNING:</b></p>
+        <ul>
+            <li><b>NEVER</b> share your seed phrase with anyone</li>
+            <li><b>NEVER</b> store it digitally (no screenshots, no cloud storage)</li>
+            <li><b>NEVER</b> type it into a website (except your own wallet app)</li>
+            <li><b>DO</b> write it on paper and store it in a secure location</li>
+            <li><b>DO</b> consider using a metal backup (fireproof and waterproof)</li>
+        </ul>
+
+        <details>
+            <summary><b>&#x1F4A1; How does a seed phrase work?</b></summary>
+            <p>
+                Your seed phrase is used to <b>mathematically generate</b> all of your
+                private keys. From those private keys, your public keys (addresses) are derived.
+                So if you ever lose your phone or computer, you can enter your seed phrase
+                into a new wallet app, and it will <em>regenerate all your keys and balances</em>.
+                The words come from a standard list of 2,048 words (called <b>BIP-39</b>).
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- SECURITY TIPS -->
+    <section id="security-tips">
+        <h2>&#x1F6E1; Wallet Security Tips</h2>
+
+        <ol>
+            <li>
+                <b>Use a hardware wallet</b> for large amounts
+                <br><small>Keeps your private keys offline and safe from hackers</small>
+            </li>
+            <br>
+            <li>
+                <b>Enable two-factor authentication (2FA)</b>
+                <br><small>Use an authenticator app, not SMS (SIM swap attacks are real)</small>
+            </li>
+            <br>
+            <li>
+                <b>Back up your seed phrase</b>
+                <br><small>Write it on paper, store copies in different secure locations</small>
+            </li>
+            <br>
+            <li>
+                <b>Beware of phishing</b>
+                <br><small>Always double-check URLs and never click suspicious links</small>
+            </li>
+            <br>
+            <li>
+                <b>Keep software updated</b>
+                <br><small>Updates patch security vulnerabilities</small>
+            </li>
+            <br>
+            <li>
+                <b>Use strong, unique passwords</b>
+                <br><small>Consider a password manager</small>
+            </li>
+            <br>
+            <li>
+                <b>Don&rsquo;t store all crypto in one place</b>
+                <br><small>Diversify across multiple wallets</small>
+            </li>
+            <br>
+            <li>
+                <b>Verify addresses before sending</b>
+                <br><small>Crypto transactions are <em>irreversible</em>! One wrong character = funds lost forever</small>
+            </li>
+        </ol>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- POPULAR WALLETS -->
+    <section id="popular-wallets">
+        <h2>&#x2B50; Popular Wallets</h2>
+
+        <table border="1" cellpadding="6" cellspacing="0" summary="Popular cryptocurrency wallets compared">
+            <caption><b>Popular Wallets Compared</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Wallet</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Supported Coins</th>
+                    <th scope="col">Open Source?</th>
+                    <th scope="col">Best For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>MetaMask</b></td>
+                    <td>Browser / Mobile</td>
+                    <td>Ethereum &amp; ERC-20 tokens</td>
+                    <td>Yes</td>
+                    <td>DeFi &amp; DApps</td>
+                </tr>
+                <tr>
+                    <td><b>Ledger Nano X</b></td>
+                    <td>Hardware</td>
+                    <td>5,000+ coins</td>
+                    <td>Partial</td>
+                    <td>Long-term storage</td>
+                </tr>
+                <tr>
+                    <td><b>Trezor Safe 3</b></td>
+                    <td>Hardware</td>
+                    <td>8,000+ coins</td>
+                    <td>Yes</td>
+                    <td>Security-focused</td>
+                </tr>
+                <tr>
+                    <td><b>Trust Wallet</b></td>
+                    <td>Mobile</td>
+                    <td>Multi-chain</td>
+                    <td>Yes</td>
+                    <td>Beginners</td>
+                </tr>
+                <tr>
+                    <td><b>Exodus</b></td>
+                    <td>Desktop / Mobile</td>
+                    <td>260+ coins</td>
+                    <td>No</td>
+                    <td>Beautiful UI</td>
+                </tr>
+                <tr>
+                    <td><b>Electrum</b></td>
+                    <td>Desktop</td>
+                    <td>Bitcoin only</td>
+                    <td>Yes</td>
+                    <td>Bitcoin power users</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- PAGE NAVIGATION -->
+    <p>
+        <a href="mining.html">&larr; Previous: Mining</a> &nbsp;|&nbsp;
+        <a href="glossary.html">Next: Glossary &rarr;</a>
+    </p>
+
+    <!-- FOOTER -->
+    <footer>
+        <hr>
+        <p>
+            <small>
+                &copy; 2026 BlockchainExplorer | Created for educational purposes only<br>
+                <a href="index.html">Home</a> |
+                <a href="history.html">History</a> |
+                <a href="how-it-works.html">How It Works</a> |
+                <a href="cryptocurrencies.html">Cryptocurrencies</a> |
+                <a href="mining.html">Mining</a> |
+                <a href="wallet.html">Wallets</a> |
+                <a href="glossary.html">Glossary</a> |
+                <a href="gallery.html">Gallery</a> |
+                <a href="quiz.html">Quiz</a> |
+                <a href="contact.html">Contact</a>
+                <br><a href="#">&#x2B06; Back to Top</a>
+            </small>
+        </p>
+    </footer>
+
+</body>
+</html>

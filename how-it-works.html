@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockchainExplorer - How It Works</title>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <hr>
+    <nav>
+        <b>&#x1F517; BlockchainExplorer</b> &nbsp;|&nbsp;
+        <a href="index.html">Home</a> &nbsp;|&nbsp;
+        <a href="history.html">History</a> &nbsp;|&nbsp;
+        <a href="how-it-works.html">How It Works</a> &nbsp;|&nbsp;
+        <a href="cryptocurrencies.html">Cryptocurrencies</a> &nbsp;|&nbsp;
+        <a href="mining.html">Mining</a> &nbsp;|&nbsp;
+        <a href="wallet.html">Wallets</a> &nbsp;|&nbsp;
+        <a href="glossary.html">Glossary</a> &nbsp;|&nbsp;
+        <a href="gallery.html">Gallery</a> &nbsp;|&nbsp;
+        <a href="quiz.html">Quiz</a> &nbsp;|&nbsp;
+        <a href="contact.html">Contact</a>
+    </nav>
+    <hr>
+
+    <!-- HEADER -->
+    <header>
+        <h1>&#x2699; How Blockchain Works</h1>
+        <p>
+            Understanding the <b>inner mechanics</b> of blockchain technology&mdash;from
+            blocks and hashes to consensus mechanisms and nodes.
+        </p>
+    </header>
+
+    <br>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav>
+        <h2>&#x1F4CB; On This Page</h2>
+        <ul>
+            <li><a href="#blocks">What is a Block?</a></li>
+            <li><a href="#hashing">Hashing Explained</a></li>
+            <li><a href="#chain">How Blocks Form a Chain</a></li>
+            <li><a href="#nodes">Nodes &amp; The Network</a></li>
+            <li><a href="#consensus">Consensus Mechanisms</a></li>
+            <li><a href="#transaction-lifecycle">Life of a Transaction</a></li>
+            <li><a href="#security">Why It&rsquo;s Secure</a></li>
+        </ul>
+    </nav>
+
+    <br>
+    <hr>
+
+    <!-- WHAT IS A BLOCK? -->
+    <section id="blocks">
+        <h2>&#x1F4E6; What is a Block?</h2>
+
+        <p>
+            A <b>block</b> is a container that holds a batch of <em>verified transactions</em>.
+            Think of each block as a <u>page in a ledger book</u>. Once the page is full, it gets
+            permanently added to the book.
+        </p>
+
+        <h3>What&rsquo;s Inside a Block?</h3>
+
+        <p>Every block contains several pieces of important data:</p>
+
+        <table border="1" cellpadding="8" cellspacing="0" summary="Components of a blockchain block">
+            <caption><b>Anatomy of a Block</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Component</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Block Number</b></td>
+                    <td>The position of the block in the chain</td>
+                    <td><code>Block #782,451</code></td>
+                </tr>
+                <tr>
+                    <td><b>Timestamp</b></td>
+                    <td>When the block was created</td>
+                    <td><code>2025-01-15 14:23:07 UTC</code></td>
+                </tr>
+                <tr>
+                    <td><b>Transaction Data</b></td>
+                    <td>List of transactions in this block</td>
+                    <td>Alice sends 0.5 BTC to Bob</td>
+                </tr>
+                <tr>
+                    <td><b>Previous Hash</b></td>
+                    <td>Hash of the previous block (creates the chain!)</td>
+                    <td><code>00000a3b7c8d...</code></td>
+                </tr>
+                <tr>
+                    <td><b>Current Hash</b></td>
+                    <td>This block&rsquo;s unique fingerprint</td>
+                    <td><code>00000f9e2a1b...</code></td>
+                </tr>
+                <tr>
+                    <td><b>Nonce</b></td>
+                    <td>A number miners adjust to find a valid hash</td>
+                    <td><code>2,874,192</code></td>
+                </tr>
+                <tr>
+                    <td><b>Merkle Root</b></td>
+                    <td>A hash summary of all transactions in the block</td>
+                    <td><code>8a4c2e7f...</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <!-- ADD IMAGE: Visual diagram of a single block's contents -->
+        <!-- Save as "images/block-anatomy.jpeg" -->
+        <figure>
+            <img loading="lazy" src="images/block-anatomy.jpeg" alt="Diagram showing the internal components of a single blockchain block" width="550" height="350">
+            <figcaption><small>Figure: The anatomy of a blockchain block</small></figcaption>
+        </figure>
+
+        <details>
+            <summary><b>&#x1F4A1; What is a Merkle Root?</b></summary>
+            <p>
+                A <b>Merkle Root</b> (named after Ralph Merkle) is created by hashing pairs of
+                transactions together repeatedly until only one hash remains. It&rsquo;s like a
+                <em>summary fingerprint</em> of all the transactions in a block. If even one
+                transaction changes, the Merkle Root completely changes&mdash;making tampering
+                immediately detectable.
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- HASHING -->
+    <section id="hashing">
+        <h2>&#x1F50F; Hashing Explained</h2>
+
+        <p>
+            A <b>hash</b> is a fixed-length string of characters generated by a <em>hash function</em>.
+            It acts as a <mark>digital fingerprint</mark> for any piece of data.
+        </p>
+
+        <h3>Properties of a Good Hash Function</h3>
+        <ol>
+            <li><b>Deterministic</b> &ndash; Same input always produces the same output</li>
+            <li><b>Fast to compute</b> &ndash; Generating a hash is quick</li>
+            <li><b>One-way</b> &ndash; You can&rsquo;t reverse-engineer the input from the hash</li>
+            <li><b>Avalanche effect</b> &ndash; A tiny change in input creates a completely different hash</li>
+            <li><b>Collision resistant</b> &ndash; Nearly impossible for two different inputs to produce the same hash</li>
+        </ol>
+
+        <h3>Hash Examples (SHA-256)</h3>
+        <p>Bitcoin uses the <b>SHA-256</b> hash function. Notice how a tiny change produces a completely different result:</p>
+
+        <table border="1" cellpadding="8" cellspacing="0">
+            <caption><b>SHA-256 Hash Demonstration</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Input</th>
+                    <th scope="col">SHA-256 Hash Output</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>Hello</code></td>
+                    <td><code>185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</code></td>
+                </tr>
+                <tr>
+                    <td><code>hello</code></td>
+                    <td><code>2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</code></td>
+                </tr>
+                <tr>
+                    <td><code>Hello!</code></td>
+                    <td><code>334d016f755cd6dc58c53a86e183882f8ec14f52fb05345887c8a5edd42c87b7</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <b>Notice:</b> Just changing <code>H</code> to <code>h</code> (or adding a <code>!</code>)
+            produces a <em>completely different</em> 64-character hash! This is the <b>avalanche effect</b>.
+        </p>
+
+        <details>
+            <summary><b>&#x1F9EA; Try It Yourself!</b></summary>
+            <p>
+                You can generate SHA-256 hashes online at sites like
+                <a href="https://emn178.github.io/online-tools/sha256.html" target="_blank" rel="noopener">
+                    SHA-256 Online Tool
+                </a>
+                (opens in a new tab). Try hashing your own name!
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- HOW BLOCKS FORM A CHAIN -->
+    <section id="chain">
+        <h2>&#x1F517; How Blocks Form a Chain</h2>
+
+        <p>
+            Each block stores the <b>hash of the previous block</b>. This creates a linked
+            chain going all the way back to the <em>Genesis Block</em> (Block 0).
+        </p>
+
+        <!-- ADD IMAGE: Diagram showing 3-4 blocks linked by their hashes -->
+        <!-- Save as "images/chain-linked.jpeg" -->
+        <figure>
+            <img loading="lazy" src="images/chain-linked.jpeg" alt="Three blocks linked together, each storing the previous block's hash" width="700" height="250">
+            <figcaption><small>Figure: Blocks linked together via hash pointers</small></figcaption>
+        </figure>
+
+        <h3>What Happens if Someone Tries to Tamper?</h3>
+
+        <p>Let&rsquo;s say a bad actor tries to change a transaction in Block #3:</p>
+
+        <ol>
+            <li>The data in Block #3 changes</li>
+            <li>Block #3&rsquo;s hash completely changes (avalanche effect!)</li>
+            <li>Block #4 stores Block #3&rsquo;s <em>original</em> hash&mdash;now there&rsquo;s a <b>mismatch</b></li>
+            <li>Block #4 becomes invalid, and so does Block #5, #6, and every block after it</li>
+            <li>The network <b>rejects</b> the tampered chain</li>
+        </ol>
+
+        <blockquote>
+            <p>
+                <em>"To alter a single block, you&rsquo;d have to recalculate every block that
+                comes after it&mdash;and do it faster than the entire rest of the network.
+                That&rsquo;s practically impossible."</em>
+            </p>
+        </blockquote>
+
+        <p>
+            This is what makes blockchain <strong>immutable</strong>&mdash;once data is recorded,
+            it&rsquo;s there permanently.
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- NODES -->
+    <section id="nodes">
+        <h2>&#x1F5A5; Nodes &amp; The Network</h2>
+
+        <p>
+            A <b>node</b> is any computer that participates in the blockchain network.
+            Nodes work together to maintain and validate the blockchain.
+        </p>
+
+        <h3>Types of Nodes</h3>
+
+        <dl>
+            <dt><b>&#x1F4BB; Full Node</b></dt>
+            <dd>
+                Stores a <em>complete copy</em> of the entire blockchain. Validates all
+                transactions and blocks. Acts as the backbone of the network.
+            </dd>
+
+            <dt><b>&#x26A1; Light Node (SPV)</b></dt>
+            <dd>
+                Stores only block headers, not full transaction data. Relies on full
+                nodes for verification. Uses less storage and bandwidth.
+            </dd>
+
+            <dt><b>&#x26CF; Mining Node</b></dt>
+            <dd>
+                Competes to create new blocks by solving mathematical puzzles.
+                Receives block rewards (new coins) when successful.
+            </dd>
+
+            <dt><b>&#x1F4E1; Archive Node</b></dt>
+            <dd>
+                Stores everything a full node does, <em>plus</em> historical state data.
+                Used by block explorers and analytics services.
+            </dd>
+        </dl>
+
+        <!-- ADD IMAGE: Diagram showing nodes connected in a peer-to-peer network -->
+        <!-- Save as "images/node-network.jpeg" -->
+        <img loading="lazy" src="images/node-network.jpeg" alt="Multiple nodes connected in a decentralized peer-to-peer network" width="500" height="350">
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- CONSENSUS MECHANISMS -->
+    <section id="consensus">
+        <h2>&#x1F91D; Consensus Mechanisms</h2>
+
+        <p>
+            Since there&rsquo;s no central authority, the network needs a way to <b>agree</b>
+            on which transactions are valid. This is called a <em>consensus mechanism</em>.
+        </p>
+
+        <h3>Major Consensus Mechanisms</h3>
+
+        <table border="1" cellpadding="8" cellspacing="0" summary="Comparison of consensus mechanisms">
+            <caption><b>Consensus Mechanisms Compared</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Mechanism</th>
+                    <th scope="col">How It Works</th>
+                    <th scope="col">Used By</th>
+                    <th scope="col">Energy Use</th>
+                    <th scope="col">Speed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Proof of Work (PoW)</b></td>
+                    <td>Miners solve complex math puzzles</td>
+                    <td>Bitcoin, Litecoin</td>
+                    <td>Very High &#x26A0;</td>
+                    <td>Slow (~10 min/block for Bitcoin)</td>
+                </tr>
+                <tr>
+                    <td><b>Proof of Stake (PoS)</b></td>
+                    <td>Validators stake coins as collateral</td>
+                    <td>Ethereum, Cardano</td>
+                    <td>Very Low &#x2705;</td>
+                    <td>Fast (~12 sec/block for Ethereum)</td>
+                </tr>
+                <tr>
+                    <td><b>Delegated Proof of Stake (DPoS)</b></td>
+                    <td>Token holders vote for delegates to validate</td>
+                    <td>EOS, Tron</td>
+                    <td>Low</td>
+                    <td>Very Fast</td>
+                </tr>
+                <tr>
+                    <td><b>Proof of Authority (PoA)</b></td>
+                    <td>Pre-approved validators based on identity</td>
+                    <td>VeChain</td>
+                    <td>Very Low</td>
+                    <td>Very Fast</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <details>
+            <summary><b>&#x1F4A1; PoW vs PoS: An Analogy</b></summary>
+            <p>
+                <b>Proof of Work</b> is like a race: thousands of miners compete to solve a
+                puzzle first. Only the winner gets the reward. It requires enormous computing power.
+            </p>
+            <p>
+                <b>Proof of Stake</b> is like a lottery: validators are chosen randomly, but
+                those with more coins staked have a higher chance. Much less energy is wasted.
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- LIFE OF A TRANSACTION -->
+    <section id="transaction-lifecycle">
+        <h2>&#x1F504; The Life of a Transaction</h2>
+
+        <p>Here&rsquo;s what happens step-by-step when Alice sends 1 BTC to Bob:</p>
+
+        <ol>
+            <li>
+                <b>Alice initiates the transaction</b>
+                <br>She uses her wallet to create a transaction: <em>"Send 1 BTC to Bob&rsquo;s address."</em>
+            </li>
+            <br>
+            <li>
+                <b>Transaction is signed</b>
+                <br>Alice&rsquo;s <em>private key</em> digitally signs the transaction, proving she authorized it.
+            </li>
+            <br>
+            <li>
+                <b>Broadcast to the network</b>
+                <br>The signed transaction is sent to the blockchain network and enters the <b>mempool</b>
+                (a waiting area for unconfirmed transactions).
+            </li>
+            <br>
+            <li>
+                <b>Validation by nodes</b>
+                <br>Nodes verify that Alice has enough BTC and that the signature is valid.
+            </li>
+            <br>
+            <li>
+                <b>Included in a block</b>
+                <br>A miner (or validator) bundles the transaction with others into a new block.
+            </li>
+            <br>
+            <li>
+                <b>Consensus is reached</b>
+                <br>The network agrees that the new block is valid.
+            </li>
+            <br>
+            <li>
+                <b>Block is added to the chain</b>
+                <br>The new block becomes a permanent part of the blockchain.
+            </li>
+            <br>
+            <li>
+                <b>Bob receives the BTC</b>
+                <br>Bob&rsquo;s wallet reflects the new balance. The transaction is complete! &#x2705;
+            </li>
+        </ol>
+
+        <!-- ADD IMAGE: Flowchart of a transaction lifecycle -->
+        <!-- Save as "images/transaction-flow.jpeg" -->
+        <figure>
+            <img loading="lazy" src="images/transaction-flow.jpeg" alt="Flowchart showing the 8 steps of a blockchain transaction" width="600" height="400">
+            <figcaption><small>Figure: The lifecycle of a blockchain transaction</small></figcaption>
+        </figure>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- SECURITY -->
+    <section id="security">
+        <h2>&#x1F6E1; Why Blockchain is Secure</h2>
+
+        <p>Blockchain achieves security through multiple layers:</p>
+
+        <table border="1" cellpadding="8" cellspacing="0">
+            <caption><b>Security Layers of Blockchain</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Layer</th>
+                    <th scope="col">How It Protects</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Cryptographic Hashing</b></td>
+                    <td>Any change to data changes the hash, making tampering immediately visible</td>
+                </tr>
+                <tr>
+                    <td><b>Chain Linking</b></td>
+                    <td>Changing one block invalidates all subsequent blocks</td>
+                </tr>
+                <tr>
+                    <td><b>Decentralization</b></td>
+                    <td>No single point of failure&mdash;thousands of copies exist worldwide</td>
+                </tr>
+                <tr>
+                    <td><b>Consensus Mechanism</b></td>
+                    <td>Majority of the network must agree on changes</td>
+                </tr>
+                <tr>
+                    <td><b>Digital Signatures</b></td>
+                    <td>Only the owner of a private key can authorize transactions</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <details>
+            <summary><b>&#x26A0; What is a 51% Attack?</b></summary>
+            <p>
+                A <b>51% attack</b> occurs when a single entity gains control of more than
+                50% of the network&rsquo;s computing power (or staked coins). They could
+                theoretically reverse transactions or double-spend. However, for large
+                networks like Bitcoin, this would require <em>billions of dollars</em> in
+                hardware and electricity, making it practically impossible.
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- PAGE NAVIGATION -->
+    <p>
+        <a href="history.html">&larr; Previous: History</a> &nbsp;|&nbsp;
+        <a href="cryptocurrencies.html">Next: Cryptocurrencies &rarr;</a>
+    </p>
+
+    <!-- FOOTER -->
+    <footer>
+        <hr>
+        <p>
+            <small>
+                &copy; 2026 BlockchainExplorer | Created for educational purposes only<br>
+                <a href="index.html">Home</a> |
+                <a href="history.html">History</a> |
+                <a href="how-it-works.html">How It Works</a> |
+                <a href="cryptocurrencies.html">Cryptocurrencies</a> |
+                <a href="mining.html">Mining</a> |
+                <a href="wallet.html">Wallets</a> |
+                <a href="glossary.html">Glossary</a> |
+                <a href="gallery.html">Gallery</a> |
+                <a href="quiz.html">Quiz</a> |
+                <a href="contact.html">Contact</a>
+                <br><a href="#">&#x2B06; Back to Top</a>
+            </small>
+        </p>
+    </footer>
+
+</body>
+</html>

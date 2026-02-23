@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockchainExplorer - Contact</title>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <hr>
+    <nav>
+        <b>&#x1F517; BlockchainExplorer</b> &nbsp;|&nbsp;
+        <a href="index.html">Home</a> &nbsp;|&nbsp;
+        <a href="history.html">History</a> &nbsp;|&nbsp;
+        <a href="how-it-works.html">How It Works</a> &nbsp;|&nbsp;
+        <a href="cryptocurrencies.html">Cryptocurrencies</a> &nbsp;|&nbsp;
+        <a href="mining.html">Mining</a> &nbsp;|&nbsp;
+        <a href="wallet.html">Wallets</a> &nbsp;|&nbsp;
+        <a href="glossary.html">Glossary</a> &nbsp;|&nbsp;
+        <a href="gallery.html">Gallery</a> &nbsp;|&nbsp;
+        <a href="quiz.html">Quiz</a> &nbsp;|&nbsp;
+        <a href="contact.html">Contact</a>
+    </nav>
+    <hr>
+
+    <!-- HEADER -->
+    <header>
+        <h1>&#x1F4E7; Contact Us</h1>
+        <p>
+            Have questions about blockchain? Want to suggest a topic? Found an error?
+            Or just want to say hi? <b>We&rsquo;d love to hear from you!</b>
+        </p>
+    </header>
+
+    <br>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav>
+        <h2>&#x1F4CB; On This Page</h2>
+        <ul>
+            <li><a href="#contact-form">Contact Form</a></li>
+            <li><a href="#newsletter">Newsletter Signup</a></li>
+            <li><a href="#about-us">About This Project</a></li>
+            <li><a href="#social">Social Links &amp; Resources</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sitemap">Site Map</a></li>
+        </ul>
+    </nav>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  CONTACT FORM                    -->
+    <!-- ================================ -->
+    <section id="contact-form">
+        <h2>&#x1F4E8; Contact Form</h2>
+        <p>Fill out the form below to send us a message:</p>
+
+        <form action="#" method="post">
+            <fieldset>
+                <legend><b>Your Information</b></legend>
+
+                <br>
+
+                <!-- Name -->
+                <label for="contact-name"><b>Full Name:</b> <small>(required)</small></label>
+                <br>
+                <input type="text" id="contact-name" name="contact-name" size="40"
+                       placeholder="John Doe" required autofocus>
+
+                <br><br>
+
+                <!-- Email -->
+                <label for="contact-email"><b>Email Address:</b> <small>(required)</small></label>
+                <br>
+                <input type="email" id="contact-email" name="contact-email" size="40"
+                       placeholder="john@example.com" required>
+
+                <br><br>
+
+                <!-- Phone (optional) -->
+                <label for="contact-phone"><b>Phone Number:</b> <small>(optional)</small></label>
+                <br>
+                <input type="tel" id="contact-phone" name="contact-phone" size="20"
+                       placeholder="+1 (555) 123-4567">
+
+                <br><br>
+
+                <!-- Website (optional) -->
+                <label for="contact-website"><b>Your Website:</b> <small>(optional)</small></label>
+                <br>
+                <input type="url" id="contact-website" name="contact-website" size="40"
+                       placeholder="https://yourwebsite.com">
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend><b>Your Message</b></legend>
+
+                <br>
+
+                <!-- Subject -->
+                <label for="contact-subject"><b>Subject:</b></label>
+                <br>
+                <select id="contact-subject" name="contact-subject" required>
+                    <option value="">-- Please select a topic --</option>
+                    <optgroup label="General">
+                        <option value="question">General Question</option>
+                        <option value="feedback">Website Feedback</option>
+                        <option value="suggestion">Topic Suggestion</option>
+                    </optgroup>
+                    <optgroup label="Technical">
+                        <option value="error">Report an Error</option>
+                        <option value="technical">Technical Question</option>
+                    </optgroup>
+                    <optgroup label="Other">
+                        <option value="collaboration">Collaboration Inquiry</option>
+                        <option value="other">Other</option>
+                    </optgroup>
+                </select>
+
+                <br><br>
+
+                <!-- Priority -->
+                <label><b>Priority:</b></label>
+                <br>
+                <label>
+                    <input type="radio" name="priority" value="low">
+                    &#x1F7E2; Low
+                </label>
+                &nbsp;&nbsp;
+                <label>
+                    <input type="radio" name="priority" value="medium" checked>
+                    &#x1F7E1; Medium
+                </label>
+                &nbsp;&nbsp;
+                <label>
+                    <input type="radio" name="priority" value="high">
+                    &#x1F534; High
+                </label>
+
+                <br><br>
+
+                <!-- Message -->
+                <label for="contact-message"><b>Message:</b> <small>(required)</small></label>
+                <br>
+                <textarea id="contact-message" name="contact-message" rows="8" cols="60"
+                          placeholder="Type your message here..." required></textarea>
+
+                <br><br>
+
+                <!-- File upload -->
+                <label for="contact-file"><b>Attach a file:</b> <small>(optional, max 5MB)</small></label>
+                <br>
+                <input type="file" id="contact-file" name="contact-file"
+                       accept=".jpg,.png,.pdf,.doc,.docx">
+
+                <br><br>
+
+                <!-- Topics of interest (checkboxes) -->
+                <label><b>Topics you&rsquo;re interested in:</b> <small>(optional, select all that apply)</small></label>
+                <br>
+                <label><input type="checkbox" name="interests" value="bitcoin"> Bitcoin</label>
+                <br>
+                <label><input type="checkbox" name="interests" value="ethereum"> Ethereum</label>
+                <br>
+                <label><input type="checkbox" name="interests" value="defi"> DeFi</label>
+                <br>
+                <label><input type="checkbox" name="interests" value="nfts"> NFTs</label>
+                <br>
+                <label><input type="checkbox" name="interests" value="mining"> Mining</label>
+                <br>
+                <label><input type="checkbox" name="interests" value="development"> Blockchain Development</label>
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend><b>Preferences</b></legend>
+
+                <br>
+
+                <!-- How did you find us -->
+                <label for="how-found"><b>How did you find this site?</b></label>
+                <br>
+                <select id="how-found" name="how-found">
+                    <option value="">-- Select --</option>
+                    <option value="search">Search Engine</option>
+                    <option value="social">Social Media</option>
+                    <option value="friend">Friend / Referral</option>
+                    <option value="teacher">Teacher / Instructor</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <br><br>
+
+                <!-- Experience Level -->
+                <label for="experience"><b>Your Blockchain Experience Level:</b></label>
+                <br>
+                <input type="range" id="experience" name="experience" min="1" max="5" value="1">
+                <br>
+                <small>1 = Complete Beginner &nbsp;|&nbsp; 5 = Advanced</small>
+
+                <br><br>
+
+                <!-- Color preference (just for fun / demonstrating input types) -->
+                <label for="fav-color"><b>Pick your favorite color:</b> <small>(just for fun!)</small></label>
+                <br>
+                <input type="color" id="fav-color" name="fav-color" value="#f7931a">
+                <small> (default is Bitcoin orange!)</small>
+
+                <br><br>
+
+                <!-- Agreement -->
+                <label>
+                    <input type="checkbox" name="agree" value="yes" required>
+                    <b>I agree</b> that this is an educational project and not financial advice.
+                </label>
+            </fieldset>
+
+            <br>
+
+            <!-- Buttons -->
+            <p>
+                <button type="submit">&#x1F4E9; Send Message</button>
+                &nbsp;&nbsp;
+                <button type="reset">&#x1F504; Clear Form</button>
+            </p>
+        </form>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  NEWSLETTER                      -->
+    <!-- ================================ -->
+    <section id="newsletter">
+        <h2>&#x1F4EC; Newsletter Signup</h2>
+        <p>
+            Want to stay updated on blockchain news? Subscribe to our <b>weekly newsletter</b>!
+        </p>
+
+        <form action="#" method="post">
+            <fieldset>
+                <legend><b>Subscribe</b></legend>
+
+                <br>
+
+                <label for="newsletter-email"><b>Email:</b></label>
+                <input type="email" id="newsletter-email" name="newsletter-email" size="30"
+                       placeholder="your@email.com" required>
+
+                <br><br>
+
+                <label for="newsletter-name"><b>First Name:</b></label>
+                <input type="text" id="newsletter-name" name="newsletter-name" size="20"
+                       placeholder="Your name">
+
+                <br><br>
+
+                <label><b>Preferred frequency:</b></label>
+                <br>
+                <label><input type="radio" name="frequency" value="daily"> Daily</label>
+                &nbsp;&nbsp;
+                <label><input type="radio" name="frequency" value="weekly" checked> Weekly</label>
+                &nbsp;&nbsp;
+                <label><input type="radio" name="frequency" value="monthly"> Monthly</label>
+
+                <br><br>
+
+                <button type="submit">&#x2709; Subscribe</button>
+            </fieldset>
+        </form>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  ABOUT US                        -->
+    <!-- ================================ -->
+    <section id="about-us">
+        <h2>&#x1F4D6; About This Project</h2>
+
+        <p>
+            <b>BlockchainExplorer</b> is an educational website created to help beginners
+            understand <em>blockchain technology</em> and <em>cryptocurrency</em> in a
+            fun and accessible way.
+        </p>
+
+        <h3>Project Goals</h3>
+        <ul>
+            <li>Provide <b>clear, accurate</b> information about blockchain</li>
+            <li>Use <b>simple language</b> and analogies for complex concepts</li>
+            <li>Cover topics from <b>history</b> to <b>technical details</b> to <b>practical uses</b></li>
+            <li>Include <b>interactive elements</b> like quizzes and forms</li>
+            <li>Demonstrate various <b>HTML elements and tags</b> in practice</li>
+        </ul>
+
+        <h3>HTML Tags Used in This Project</h3>
+        <p>This project demonstrates the following HTML elements:</p>
+
+        <table border="1" cellpadding="6" cellspacing="0" summary="HTML tags used throughout this project">
+            <caption><b>HTML Elements Showcase</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Tags Used</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Structure</b></td>
+                    <td>
+                        <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>,
+                        <code>&lt;body&gt;</code>, <code>&lt;header&gt;</code>,
+                        <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,
+                        <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>,
+                        <code>&lt;article&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Headings</b></td>
+                    <td>
+                        <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Text</b></td>
+                    <td>
+                        <code>&lt;p&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;strong&gt;</code>,
+                        <code>&lt;i&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;u&gt;</code>,
+                        <code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code>,
+                        <code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>,
+                        <code>&lt;blockquote&gt;</code>, <code>&lt;cite&gt;</code>,
+                        <code>&lt;abbr&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Lists</b></td>
+                    <td>
+                        <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>,
+                        <code>&lt;li&gt;</code>, <code>&lt;dl&gt;</code>,
+                        <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Links</b></td>
+                    <td>
+                        <code>&lt;a&gt;</code> (internal, external, anchor, mailto, target)
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Images</b></td>
+                    <td>
+                        <code>&lt;img&gt;</code>, <code>&lt;figure&gt;</code>,
+                        <code>&lt;figcaption&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Media</b></td>
+                    <td>
+                        <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>,
+                        <code>&lt;source&gt;</code>, <code>&lt;iframe&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Tables</b></td>
+                    <td>
+                        <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>,
+                        <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>,
+                        <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>,
+                        <code>&lt;td&gt;</code>, <code>&lt;caption&gt;</code>,
+                        <code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Forms</b></td>
+                    <td>
+                        <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code> (text, email, password,
+                        radio, checkbox, date, range, color, tel, url, file, number),
+                        <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>,
+                        <code>&lt;option&gt;</code>, <code>&lt;optgroup&gt;</code>,
+                        <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>,
+                        <code>&lt;label&gt;</code>, <code>&lt;button&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Interactive</b></td>
+                    <td>
+                        <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Meta / Head</b></td>
+                    <td>
+                        <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>,
+                        <code>&lt;link&gt;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Other</b></td>
+                    <td>
+                        <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>,
+                        <code>&lt;time&gt;</code>, <code>&lt;details&gt;</code>,
+                        <code>&lt;summary&gt;</code>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  SOCIAL & RESOURCES              -->
+    <!-- ================================ -->
+    <section id="social">
+        <h2>&#x1F310; Social Links &amp; Resources</h2>
+
+        <h3>Learn More About Blockchain</h3>
+        <ul>
+            <li>
+                <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">
+                    &#x1F4C4; Bitcoin Whitepaper (PDF)
+                </a>
+            </li>
+            <li>
+                <a href="https://ethereum.org/en/whitepaper/" target="_blank" rel="noopener">
+                    &#x1F4C4; Ethereum Whitepaper
+                </a>
+            </li>
+            <li>
+                <a href="https://www.blockchain.com/explorer" target="_blank" rel="noopener">
+                    &#x1F50D; Blockchain.com Explorer
+                </a>
+            </li>
+            <li>
+                <a href="https://etherscan.io/" target="_blank" rel="noopener">
+                    &#x1F50D; Etherscan (Ethereum Block Explorer)
+                </a>
+            </li>
+            <li>
+                <a href="https://coinmarketcap.com/" target="_blank" rel="noopener">
+                    &#x1F4CA; CoinMarketCap (Price Tracking)
+                </a>
+            </li>
+        </ul>
+
+        <h3>Contact Links</h3>
+        <ul>
+            <li>
+                &#x1F4E7; Email: <a href="mailto:hello@blockchainexplorer.edu">hello@blockchainexplorer.edu</a>
+            </li>
+            <li>
+                &#x1F4DE; Phone: <a href="tel:+15551234567">+1 (555) 123-4567</a>
+            </li>
+        </ul>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  FAQ                             -->
+    <!-- ================================ -->
+    <section id="faq">
+        <h2>&#x2753; Frequently Asked Questions</h2>
+
+        <details>
+            <summary><b>Is this website financial advice?</b></summary>
+            <p>
+                <b>No!</b> This is purely an <em>educational project</em>. Nothing on this
+                website should be considered financial advice. Always do your own research
+                before making any investment decisions.
+            </p>
+        </details>
+
+        <br>
+
+        <details>
+            <summary><b>Can I contribute to this project?</b></summary>
+            <p>
+                Yes! If you find errors or want to suggest improvements, please use the
+                <a href="#contact-form">contact form above</a>. We welcome feedback!
+            </p>
+        </details>
+
+        <br>
+
+        <details>
+            <summary><b>Is blockchain the same as Bitcoin?</b></summary>
+            <p>
+                No! <b>Blockchain</b> is the <em>technology</em>. <b>Bitcoin</b> is one
+                <em>application</em> of blockchain technology. There are many other
+                blockchains and cryptocurrencies. Think of it like this: the internet
+                is the technology, and email is one application of it.
+            </p>
+        </details>
+
+        <br>
+
+        <details>
+            <summary><b>Do I need to know programming to understand blockchain?</b></summary>
+            <p>
+                Not at all! This website is designed for complete beginners. You don&rsquo;t
+                need any programming knowledge to understand how blockchain works.
+                However, if you want to <em>build</em> on blockchain, learning a programming
+                language like <b>Solidity</b> (for Ethereum) would be helpful.
+            </p>
+        </details>
+
+        <br>
+
+        <details>
+            <summary><b>Why doesn&rsquo;t this site use CSS or JavaScript?</b></summary>
+            <p>
+                This project was designed as a <b>pure HTML exercise</b> to help students
+                practice and review fundamental HTML tags and structure. In a real-world
+                project, you would absolutely use <em>CSS</em> for styling and
+                <em>JavaScript</em> for interactivity!
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  SITE MAP                        -->
+    <!-- ================================ -->
+    <section id="sitemap">
+        <h2>&#x1F5FA; Site Map</h2>
+
+        <p>A complete overview of all pages on this website:</p>
+
+        <ol>
+            <li>
+                <a href="index.html"><b>&#x1F3E0; Home</b></a>
+                <ul>
+                    <li><a href="index.html#what-is-blockchain">What is Blockchain?</a></li>
+                    <li><a href="index.html#why-it-matters">Why It Matters</a></li>
+                    <li><a href="index.html#explore-sections">Explore All Sections</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="history.html"><b>&#x1F4DC; History</b></a>
+                <ul>
+                    <li><a href="history.html#pre-bitcoin">Pre-Bitcoin Era</a></li>
+                    <li><a href="history.html#bitcoin-birth">Birth of Bitcoin</a></li>
+                    <li><a href="history.html#early-growth">Early Growth</a></li>
+                    <li><a href="history.html#ethereum-era">Ethereum Era</a></li>
+                    <li><a href="history.html#mainstream">Going Mainstream</a></li>
+                    <li><a href="history.html#key-figures">Key Figures</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="how-it-works.html"><b>&#x2699; How It Works</b></a>
+                <ul>
+                    <li><a href="how-it-works.html#blocks">Blocks</a></li>
+                    <li><a href="how-it-works.html#hashing">Hashing</a></li>
+                    <li><a href="how-it-works.html#chain">Chain Linking</a></li>
+                    <li><a href="how-it-works.html#nodes">Nodes</a></li>
+                    <li><a href="how-it-works.html#consensus">Consensus</a></li>
+                    <li><a href="how-it-works.html#transaction-lifecycle">Transaction Lifecycle</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="cryptocurrencies.html"><b>&#x1F4B8; Cryptocurrencies</b></a>
+                <ul>
+                    <li><a href="cryptocurrencies.html#bitcoin">Bitcoin</a></li>
+                    <li><a href="cryptocurrencies.html#ethereum">Ethereum</a></li>
+                    <li><a href="cryptocurrencies.html#altcoins">Altcoins</a></li>
+                    <li><a href="cryptocurrencies.html#stablecoins">Stablecoins</a></li>
+                    <li><a href="cryptocurrencies.html#tokens-vs-coins">Tokens vs Coins</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="mining.html"><b>&#x26CF; Mining</b></a>
+                <ul>
+                    <li><a href="mining.html#what-is-mining">What is Mining?</a></li>
+                    <li><a href="mining.html#how-mining-works">How Mining Works</a></li>
+                    <li><a href="mining.html#mining-hardware">Hardware Evolution</a></li>
+                    <li><a href="mining.html#mining-pools">Mining Pools</a></li>
+                    <li><a href="mining.html#energy-debate">Energy Debate</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="wallet.html"><b>&#x1F4BC; Wallets</b></a>
+                <ul>
+                    <li><a href="wallet.html#keys">Public &amp; Private Keys</a></li>
+                    <li><a href="wallet.html#types">Wallet Types</a></li>
+                    <li><a href="wallet.html#hot-vs-cold">Hot vs Cold</a></li>
+                    <li><a href="wallet.html#seed-phrase">Seed Phrases</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="glossary.html"><b>&#x1F4DA; Glossary</b></a>
+                <small> &ndash; A&ndash;Z blockchain terms</small>
+            </li>
+            <li>
+                <a href="gallery.html"><b>&#x1F3AC; Gallery</b></a>
+                <ul>
+                    <li><a href="gallery.html#image-gallery">Images</a></li>
+                    <li><a href="gallery.html#videos">Videos</a></li>
+                    <li><a href="gallery.html#audio">Audio</a></li>
+                    <li><a href="gallery.html#iframes">Iframes</a></li>
+                    <li><a href="gallery.html#maps">Maps</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="quiz.html"><b>&#x270D; Quiz</b></a>
+                <small> &ndash; 28 questions to test your knowledge</small>
+            </li>
+            <li>
+                <a href="contact.html"><b>&#x1F4E7; Contact</b></a>
+                <small> &ndash; You are here!</small>
+            </li>
+        </ol>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- PAGE NAVIGATION -->
+    <p>
+        <a href="quiz.html">&larr; Previous: Quiz</a> &nbsp;|&nbsp;
+        <a href="index.html">Back to Home &rarr;</a>
+    </p>
+
+    <!-- FOOTER -->
+    <footer>
+        <hr>
+        <address>
+            <b>BlockchainExplorer</b><br>
+            Created for educational purposes<br>
+            Email: <a href="mailto:hello@blockchainexplorer.edu">hello@blockchainexplorer.edu</a><br>
+            Phone: <a href="tel:+15551234567">+1 (555) 123-4567</a>
+        </address>
+        <p>
+            <small>
+                &copy; 2026 BlockchainExplorer | Created for educational purposes only<br>
+                <a href="index.html">Home</a> |
+                <a href="history.html">History</a> |
+                <a href="how-it-works.html">How It Works</a> |
+                <a href="cryptocurrencies.html">Cryptocurrencies</a> |
+                <a href="mining.html">Mining</a> |
+                <a href="wallet.html">Wallets</a> |
+                <a href="glossary.html">Glossary</a> |
+                <a href="gallery.html">Gallery</a> |
+                <a href="quiz.html">Quiz</a> |
+                <a href="contact.html">Contact</a>
+                <br><a href="#">&#x2B06; Back to Top</a>
+            </small>
+        </p>
+    </footer>
+
+</body>
+</html>

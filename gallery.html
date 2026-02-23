@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockchainExplorer - Media Gallery</title>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <hr>
+    <nav>
+        <b>&#x1F517; BlockchainExplorer</b> &nbsp;|&nbsp;
+        <a href="index.html">Home</a> &nbsp;|&nbsp;
+        <a href="history.html">History</a> &nbsp;|&nbsp;
+        <a href="how-it-works.html">How It Works</a> &nbsp;|&nbsp;
+        <a href="cryptocurrencies.html">Cryptocurrencies</a> &nbsp;|&nbsp;
+        <a href="mining.html">Mining</a> &nbsp;|&nbsp;
+        <a href="wallet.html">Wallets</a> &nbsp;|&nbsp;
+        <a href="glossary.html">Glossary</a> &nbsp;|&nbsp;
+        <a href="gallery.html">Gallery</a> &nbsp;|&nbsp;
+        <a href="quiz.html">Quiz</a> &nbsp;|&nbsp;
+        <a href="contact.html">Contact</a>
+    </nav>
+    <hr>
+
+    <!-- HEADER -->
+    <header>
+        <h1>&#x1F3AC; Media Gallery</h1>
+        <p>
+            Explore blockchain through <b>images</b>, <b>videos</b>, <b>audio</b>,
+            and <b>embedded content</b>. This page showcases different types of media
+            you can include in HTML!
+        </p>
+    </header>
+
+    <br>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav>
+        <h2>&#x1F4CB; On This Page</h2>
+        <ul>
+            <li><a href="#image-gallery">Image Gallery</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#audio">Audio &amp; Podcasts</a></li>
+            <li><a href="#iframes">Embedded Content (Iframes)</a></li>
+            <li><a href="#maps">Maps</a></li>
+        </ul>
+    </nav>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  IMAGE GALLERY                   -->
+    <!-- ================================ -->
+    <section id="image-gallery">
+        <h2>&#x1F5BC; Image Gallery</h2>
+
+        <p>
+            A collection of images related to <b>blockchain technology</b>.
+            Each image uses the <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> tags!
+        </p>
+
+        <!-- Image 1 -->
+        <!-- ADD IMAGE: A visual representation of blockchain network -->
+        <!-- Save as "images/gallery-blockchain-network.jpg" -->
+        <figure>
+            <img src="images/gallery-blockchain-network.jpeg"
+                 alt="A glowing network of connected nodes representing a blockchain"
+                 width="500" height="300"
+                 title="Blockchain Network Visualization">
+            <figcaption>
+                <b>Blockchain Network</b>
+                <br><small>A visualization of interconnected nodes forming a decentralized network.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Image 2 -->
+        <!-- ADD IMAGE: Various cryptocurrency coins/logos -->
+        <!-- Save as "images/gallery-crypto-coins.jpg" -->
+        <figure>
+            <img src="images/gallery-crypto-coins.jpeg"
+                 alt="Various cryptocurrency coins including Bitcoin, Ethereum, and others"
+                 width="500" height="300"
+                 title="Cryptocurrency Coins Collection">
+            <figcaption>
+                <b>Cryptocurrency Coins</b>
+                <br><small>Physical representations of popular cryptocurrencies.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Image 3 -->
+        <!-- ADD IMAGE: A mining farm or mining rig setup -->
+        <!-- Save as "images/gallery-mining-farm.jpg" -->
+        <figure>
+            <img src="images/gallery-mining-farm.jpeg"
+                 alt="Rows of cryptocurrency mining machines in a large warehouse"
+                 width="500" height="300"
+                 title="Cryptocurrency Mining Farm">
+            <figcaption>
+                <b>Mining Farm</b>
+                <br><small>A large-scale cryptocurrency mining operation with rows of ASIC miners.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Image 4 -->
+        <!-- ADD IMAGE: A futuristic digital art piece about decentralization -->
+        <!-- Save as "images/gallery-decentralized-future.jpg" -->
+        <figure>
+            <img src="images/gallery-decentralized-future.jpeg"
+                 alt="Futuristic artwork showing a decentralized digital world"
+                 width="500" height="300"
+                 title="The Decentralized Future">
+            <figcaption>
+                <b>The Decentralized Future</b>
+                <br><small>An artist&rsquo;s vision of a world powered by blockchain technology.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Image 5 - Uses a linked image (image as a link) -->
+        <!-- ADD IMAGE: NFT artwork example -->
+        <!-- Save as "images/gallery-nft-art.jpg" -->
+        <figure>
+            <a href="cryptocurrencies.html#altcoins" title="Learn more about NFTs">
+                <img src="images/gallery-nft-art.jpeg"
+                     alt="Colorful digital NFT artwork"
+                     width="500" height="300">
+            </a>
+            <figcaption>
+                <b>NFT Digital Art</b>
+                <br><small>Click the image to learn more about NFTs! (Opens Cryptocurrencies page)</small>
+            </figcaption>
+        </figure>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  VIDEOS                          -->
+    <!-- ================================ -->
+    <section id="videos">
+        <h2>&#x1F3AC; Videos</h2>
+
+        <p>Learn about blockchain through video content!</p>
+
+        <!-- Video 1: Self-hosted video -->
+        <h3>What is Blockchain? (Local Video)</h3>
+        <!-- ADD VIDEO: A short explainer video about blockchain -->
+        <!-- Save as "media/blockchain-explainer.mp4" -->
+        <!-- Also add a poster image: "images/video-poster-blockchain.jpg" -->
+        <figure>
+            <video width="640" height="360" controls poster="images/video-poster-blockchain.jpg">
+                <source src="media/blockchain-explainer.mp4" type="video/mp4">
+                <!-- Fallback for older browsers -->
+                <source src="media/blockchain-explainer.webm" type="video/webm">
+                Your browser does not support the video tag.
+                <a href="media/blockchain-explainer.mp4">Download the video instead</a>.
+            </video>
+            <figcaption>
+                <b>Blockchain Explained in 5 Minutes</b>
+                <br><small>A beginner-friendly introduction to how blockchain works.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Video 2: Another self-hosted video -->
+        <h3>How Bitcoin Mining Works (Local Video)</h3>
+        <!-- ADD VIDEO: A video about Bitcoin mining -->
+        <!-- Save as "media/bitcoin-mining.mp4" -->
+        <!-- Also add a poster image: "images/video-poster-mining.jpg" -->
+        <figure>
+            <video width="640" height="360" controls poster="images/video-poster-mining.jpg" preload="metadata">
+                <source src="media/bitcoin-mining.mp4" type="video/mp4">
+                <source src="media/bitcoin-mining.webm" type="video/webm">
+                Your browser does not support the video tag.
+            </video>
+            <figcaption>
+                <b>Bitcoin Mining Explained</b>
+                <br><small>See how miners compete to create new blocks and earn rewards.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Video 3: Self-hosted with additional attributes -->
+        <h3>Smart Contracts Demo (Local Video)</h3>
+        <!-- ADD VIDEO: A video about smart contracts -->
+        <!-- Save as "media/smart-contracts.mp4" -->
+        <figure>
+            <video width="640" height="360" controls muted preload="none" poster="images/video-poster-smart-contracts.jpg">
+                <source src="media/smart-contracts.mp4" type="video/mp4">
+                <source src="media/smart-contracts.webm" type="video/webm">
+                Your browser does not support the video tag.
+            </video>
+            <figcaption>
+                <b>Smart Contracts in Action</b>
+                <br><small>Watch how Ethereum smart contracts execute automatically. (Starts muted)</small>
+            </figcaption>
+        </figure>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  AUDIO                           -->
+    <!-- ================================ -->
+    <section id="audio">
+        <h2>&#x1F3A7; Audio &amp; Podcasts</h2>
+
+        <p>Listen to blockchain-related audio content right here on the page!</p>
+
+        <!-- Audio 1 -->
+        <h3>&#x1F399; Blockchain Basics Podcast - Episode 1</h3>
+        <!-- ADD AUDIO: A podcast-style audio file about blockchain basics -->
+        <!-- Save as "media/podcast-blockchain-basics.mp3" -->
+        <figure>
+            <audio controls preload="metadata">
+                <source src="media/podcast-blockchain-basics.mp3" type="audio/mpeg">
+                <source src="media/podcast-blockchain-basics.ogg" type="audio/ogg">
+                Your browser does not support the audio element.
+                <a href="media/podcast-blockchain-basics.mp3">Download the audio</a>.
+            </audio>
+            <figcaption>
+                <b>Episode 1: What is Blockchain?</b>
+                <br><small>Duration: ~10 minutes | A beginner's introduction to blockchain technology.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Audio 2 -->
+        <h3>&#x1F399; Crypto History Podcast - Episode 2</h3>
+        <!-- ADD AUDIO: A podcast about the history of cryptocurrency -->
+        <!-- Save as "media/podcast-crypto-history.mp3" -->
+        <figure>
+            <audio controls preload="none">
+                <source src="media/podcast-crypto-history.mp3" type="audio/mpeg">
+                <source src="media/podcast-crypto-history.ogg" type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio>
+            <figcaption>
+                <b>Episode 2: The Story of Bitcoin</b>
+                <br><small>Duration: ~15 minutes | From the cypherpunks to Satoshi Nakamoto.</small>
+            </figcaption>
+        </figure>
+
+        <br>
+
+        <!-- Audio 3 -->
+        <h3>&#x1F3B5; Blockchain Ambient Music</h3>
+        <!-- ADD AUDIO: A short ambient/background music track with blockchain theme -->
+        <!-- Save as "media/blockchain-ambient.mp3" -->
+        <figure>
+            <audio controls loop preload="metadata">
+                <source src="media/blockchain-ambient.mp3" type="audio/mpeg">
+                <source src="media/blockchain-ambient.ogg" type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio>
+            <figcaption>
+                <b>Blockchain Vibes</b>
+                <br><small>A futuristic ambient track for your study sessions. &#x1F501; Loop enabled!</small>
+            </figcaption>
+        </figure>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  IFRAMES                         -->
+    <!-- ================================ -->
+    <section id="iframes">
+        <h2>&#x1F4E6; Embedded Content (Iframes)</h2>
+
+        <p>
+            The <code>&lt;iframe&gt;</code> tag lets you embed external websites and
+            content directly into your page!
+        </p>
+
+        <!-- Iframe 1: Wikipedia article -->
+        <h3>&#x1F4D6; Wikipedia: Blockchain</h3>
+        <p>The Wikipedia article about Blockchain, embedded right here:</p>
+        <iframe
+            src="https://en.wikipedia.org/wiki/Blockchain"
+            width="800"
+            height="500"
+            title="Wikipedia article about Blockchain"
+            loading="lazy">
+            <p>Your browser does not support iframes.
+               <a href="https://en.wikipedia.org/wiki/Blockchain">Visit the Wikipedia article</a> instead.</p>
+        </iframe>
+
+        <br><br>
+
+        <!-- Iframe 2: Bitcoin.org -->
+        <h3>&#x1FA99; Bitcoin.org</h3>
+        <p>The official Bitcoin website:</p>
+        <iframe
+            src="https://bitcoin.org"
+            width="800"
+            height="500"
+            title="Bitcoin.org official website"
+            loading="lazy">
+            <p>Your browser does not support iframes.
+               <a href="https://bitcoin.org">Visit Bitcoin.org</a> directly.</p>
+        </iframe>
+
+        <br><br>
+
+        <!-- Iframe 3: Ethereum.org -->
+        <h3>&#x1F4A0; Ethereum.org</h3>
+        <p>The official Ethereum website:</p>
+        <iframe
+            src="https://ethereum.org"
+            width="800"
+            height="500"
+            title="Ethereum.org official website"
+            loading="lazy">
+            <p>Your browser does not support iframes.
+               <a href="https://ethereum.org">Visit Ethereum.org</a> directly.</p>
+        </iframe>
+
+        <br>
+
+        <details>
+            <summary><b>&#x1F4A1; Note About Iframes</b></summary>
+            <p>
+                Some websites block being embedded in iframes for security reasons
+                (using a header called <code>X-Frame-Options</code>). If you see a blank
+                frame or an error, that means the website doesn&rsquo;t allow embedding.
+                You can still visit the links directly!
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- ================================ -->
+    <!--  MAPS                            -->
+    <!-- ================================ -->
+    <section id="maps">
+        <h2>&#x1F5FA; Maps &ndash; Where is Bitcoin Legal?</h2>
+
+        <p>
+            Here&rsquo;s an embedded map. You could use this to explore countries where
+            Bitcoin is legal, restricted, or banned. Below is a Google Maps embed of
+            <b>El Salvador</b>&mdash;the first country to adopt Bitcoin as legal tender!
+        </p>
+
+        <!-- Iframe: Google Maps embed of El Salvador -->
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1988876.8227776196!2d-90.36194684999999!3d13.736211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6327a659640657%3A0x6f9a16eb98854c1e!2sEl%20Salvador!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+            width="800"
+            height="450"
+            title="Map of El Salvador - First country to adopt Bitcoin as legal tender"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+            <p>Your browser does not support iframes. <a href="https://maps.google.com">Open Google Maps</a>.</p>
+        </iframe>
+
+        <br>
+
+        <h3>Bitcoin Legal Status Around the World</h3>
+        <table border="1" cellpadding="6" cellspacing="0">
+            <thead>
+                <tr>
+                    <th scope="col">Country</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>&#x1F1F8;&#x1F1FB; El Salvador</td>
+                    <td><b>Legal Tender</b> &#x2705;</td>
+                    <td>2021</td>
+                </tr>
+                <tr>
+                    <td>&#x1F1E8;&#x1F1EB; Central African Republic</td>
+                    <td><b>Legal Tender</b> &#x2705;</td>
+                    <td>2022</td>
+                </tr>
+                <tr>
+                    <td>&#x1F1FA;&#x1F1F8; United States</td>
+                    <td>Legal (regulated)</td>
+                    <td>Ongoing</td>
+                </tr>
+                <tr>
+                    <td>&#x1F1EA;&#x1F1FA; European Union</td>
+                    <td>Legal (MiCA regulation)</td>
+                    <td>2024</td>
+                </tr>
+                <tr>
+                    <td>&#x1F1E8;&#x1F1F3; China</td>
+                    <td><b>Banned</b> &#x274C;</td>
+                    <td>2021</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- PAGE NAVIGATION -->
+    <p>
+        <a href="glossary.html">&larr; Previous: Glossary</a> &nbsp;|&nbsp;
+        <a href="quiz.html">Next: Quiz &rarr;</a>
+    </p>
+
+    <!-- FOOTER -->
+    <footer>
+        <hr>
+        <p>
+            <small>
+                &copy; 2026 BlockchainExplorer | Created for educational purposes only<br>
+                <a href="index.html">Home</a> |
+                <a href="history.html">History</a> |
+                <a href="how-it-works.html">How It Works</a> |
+                <a href="cryptocurrencies.html">Cryptocurrencies</a> |
+                <a href="mining.html">Mining</a> |
+                <a href="wallet.html">Wallets</a> |
+                <a href="glossary.html">Glossary</a> |
+                <a href="gallery.html">Gallery</a> |
+                <a href="quiz.html">Quiz</a> |
+                <a href="contact.html">Contact</a>
+                <br><a href="#">&#x2B06; Back to Top</a>
+            </small>
+        </p>
+    </footer>
+
+</body>
+</html>
