@@ -7,9 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <title>BlockchainExplorer - Wallets</title>
-    <style>
-        * { font-family: 'Inter', sans-serif; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -52,6 +50,8 @@
             <li><a href="#seed-phrase">Seed Phrases</a></li>
             <li><a href="#security-tips">Wallet Security Tips</a></li>
             <li><a href="#popular-wallets">Popular Wallets</a></li>
+            <li><a href="#architecture">Wallet Architecture Deep Dive</a></li>
+            <li><a href="#incident-response">Self-Custody Incident Response</a></li>
         </ul>
     </nav>
 
@@ -427,6 +427,116 @@
     <br>
     <hr>
 
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+        <h2>&#x1F9F1; Wallet Architecture Deep Dive</h2>
+
+        <p>
+            Advanced users design wallet setups by <b>threat model</b>, not by brand.
+            The right setup depends on frequency of use, amount stored, and attack surface.
+        </p>
+
+        <h3>Single-Sig vs Multi-Sig</h3>
+        <table border="1" cellpadding="8" cellspacing="0" summary="Comparison of single signature and multisignature wallet setups">
+            <thead>
+                <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">How It Works</th>
+                    <th scope="col">Strength</th>
+                    <th scope="col">Weakness</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Single-Sig</b></td>
+                    <td>One key signs transactions</td>
+                    <td>Simple and fast</td>
+                    <td>Single point of failure</td>
+                </tr>
+                <tr>
+                    <td><b>2-of-3 Multi-Sig</b></td>
+                    <td>Any 2 keys out of 3 can sign</td>
+                    <td>Better resilience to loss/theft</td>
+                    <td>More setup and recovery complexity</td>
+                </tr>
+                <tr>
+                    <td><b>3-of-5 Multi-Sig</b></td>
+                    <td>Any 3 keys out of 5 can sign</td>
+                    <td>Strong institutional-grade controls</td>
+                    <td>Higher coordination overhead</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Address Model Differences</h3>
+        <ul>
+            <li><b>UTXO model (Bitcoin):</b> wallet balance is composed of discrete unspent outputs.</li>
+            <li><b>Account model (Ethereum):</b> wallet balance is a state value tied to one account.</li>
+            <li><b>Operational impact:</b> fees, privacy patterns, and transaction construction differ significantly.</li>
+        </ul>
+
+        <h3>Practical Wallet Segmentation Strategy</h3>
+        <ol>
+            <li><b>Spending wallet:</b> small hot wallet for daily use and DApp interactions.</li>
+            <li><b>Vault wallet:</b> hardware or multi-sig wallet for long-term storage.</li>
+            <li><b>Burner wallet:</b> temporary wallet for unknown contracts and tests.</li>
+            <li><b>Treasury wallet:</b> controlled workflow for businesses or teams.</li>
+        </ol>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- INCIDENT RESPONSE -->
+    <section id="incident-response">
+        <h2>&#x1F691; Self-Custody Incident Response</h2>
+
+        <p>
+            When wallet security is threatened, response speed matters. Prepare this playbook
+            <b>before</b> any incident happens.
+        </p>
+
+        <table border="1" cellpadding="8" cellspacing="0" summary="Incident response actions for wallet compromise scenarios">
+            <thead>
+                <tr>
+                    <th scope="col">Scenario</th>
+                    <th scope="col">Immediate Action</th>
+                    <th scope="col">Follow-Up</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Seed phrase exposed</td>
+                    <td>Create new wallet and migrate funds immediately</td>
+                    <td>Retire compromised wallet permanently</td>
+                </tr>
+                <tr>
+                    <td>Malware suspected on device</td>
+                    <td>Stop signing transactions on that device</td>
+                    <td>Rebuild clean device and rotate keys</td>
+                </tr>
+                <tr>
+                    <td>Phishing signature approved</td>
+                    <td>Revoke token approvals and move assets</td>
+                    <td>Audit permissions and isolate DApp usage</td>
+                </tr>
+                <tr>
+                    <td>Hardware wallet lost</td>
+                    <td>Recover with seed phrase on trusted device</td>
+                    <td>Create new backup strategy and location split</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <b>Core rule:</b> assume any exposed key material is permanently compromised.
+            There is no password reset in self-custody crypto.
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
     <!-- PAGE NAVIGATION -->
     <p>
         <a href="mining.html">&larr; Previous: Mining</a> &nbsp;|&nbsp;
@@ -454,5 +564,33 @@
         </p>
     </footer>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#x1F319;</span>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+    </button>
+    <div class="scroll-progress"></div>
+
+    <script>
+        (function() {
+            var toggle = document.querySelector('.theme-toggle');
+            var html = document.documentElement;
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark') html.classList.add('dark');
+            else if (saved === 'light') html.classList.add('light');
+            toggle.addEventListener('click', function() {
+                var isDark = html.classList.contains('dark') ||
+                    (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                html.classList.remove('dark', 'light');
+                html.classList.add(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            });
+            var bar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', function() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -7,9 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <title>BlockchainExplorer - History</title>
-    <style>
-        * { font-family: 'Inter', sans-serif; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -50,6 +48,7 @@
             <li><a href="#early-growth">Early Growth (2010&ndash;2013)</a></li>
             <li><a href="#ethereum-era">The Ethereum Era (2014&ndash;2017)</a></li>
             <li><a href="#mainstream">Going Mainstream (2018&ndash;2025)</a></li>
+            <li><a href="#regulation">Regulation &amp; Policy Milestones</a></li>
             <li><a href="#timeline-table">Complete Timeline Table</a></li>
             <li><a href="#key-figures">Key Figures</a></li>
         </ul>
@@ -278,6 +277,59 @@
     <br>
     <hr>
 
+    <!-- REGULATION -->
+    <section id="regulation">
+        <h2>&#x1F3DB; Regulation &amp; Policy Milestones</h2>
+
+        <p>
+            Blockchain history is not just technology and markets. It is also a story about
+            law, compliance, and institutional standards.
+        </p>
+
+        <table border="1" cellpadding="6" cellspacing="0" summary="Major global policy and regulatory milestones for blockchain and crypto">
+            <caption><b>Policy Events That Shaped the Ecosystem</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Period</th>
+                    <th scope="col">Milestone</th>
+                    <th scope="col">Impact on the Industry</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2013&ndash;2015</td>
+                    <td>Early exchange compliance frameworks emerge</td>
+                    <td>Beginning of KYC/AML standards for major centralized platforms</td>
+                </tr>
+                <tr>
+                    <td>2017&ndash;2018</td>
+                    <td>Global scrutiny of ICO fundraising practices</td>
+                    <td>Shift from unchecked token sales to regulated offerings in many regions</td>
+                </tr>
+                <tr>
+                    <td>2020&ndash;2022</td>
+                    <td>Institutional custody and reporting standards mature</td>
+                    <td>Large funds and public companies gain clearer operational pathways</td>
+                </tr>
+                <tr>
+                    <td>2024&ndash;2025</td>
+                    <td>Expansion of spot ETF products and stricter stablecoin oversight debates</td>
+                    <td>Faster institutional access, stronger focus on reserves and transparency</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Why This Matters for Learners</h3>
+        <ul>
+            <li>Protocol knowledge without policy context leads to incomplete decisions.</li>
+            <li>Risk management in crypto includes legal and jurisdictional risk, not just market risk.</li>
+            <li>Adoption at national and institutional scale depends on compliance infrastructure.</li>
+        </ul>
+    </section>
+
+    <br>
+    <hr>
+
     <!-- TIMELINE TABLE -->
     <section id="timeline-table">
         <h2>&#x1F4C5; Complete Timeline</h2>
@@ -437,5 +489,33 @@
         </p>
     </footer>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#x1F319;</span>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+    </button>
+    <div class="scroll-progress"></div>
+
+    <script>
+        (function() {
+            var toggle = document.querySelector('.theme-toggle');
+            var html = document.documentElement;
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark') html.classList.add('dark');
+            else if (saved === 'light') html.classList.add('light');
+            toggle.addEventListener('click', function() {
+                var isDark = html.classList.contains('dark') ||
+                    (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                html.classList.remove('dark', 'light');
+                html.classList.add(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            });
+            var bar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', function() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            });
+        })();
+    </script>
 </body>
 </html>

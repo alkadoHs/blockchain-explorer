@@ -7,9 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <title>BlockchainExplorer - How It Works</title>
-    <style>
-        * { font-family: 'Inter', sans-serif; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -52,6 +50,8 @@
             <li><a href="#consensus">Consensus Mechanisms</a></li>
             <li><a href="#transaction-lifecycle">Life of a Transaction</a></li>
             <li><a href="#security">Why It&rsquo;s Secure</a></li>
+            <li><a href="#finality">Finality, Forks, and Reorgs</a></li>
+            <li><a href="#scaling">Scaling, Layer 2, and Fees</a></li>
         </ul>
     </nav>
 
@@ -486,6 +486,141 @@
     <br>
     <hr>
 
+    <!-- FINALITY, FORKS, REORGS -->
+    <section id="finality">
+        <h2>&#x1F9E0; Finality, Forks, and Reorgs</h2>
+
+        <p>
+            One advanced concept that separates beginners from experts is <b>finality</b>:
+            <em>when a transaction can be treated as practically irreversible</em>.
+        </p>
+
+        <h3>Probabilistic vs Economic Finality</h3>
+        <table border="1" cellpadding="8" cellspacing="0" summary="Comparison of finality styles in major blockchain systems">
+            <thead>
+                <tr>
+                    <th scope="col">Type</th>
+                    <th scope="col">Meaning</th>
+                    <th scope="col">Typical Networks</th>
+                    <th scope="col">Operational Rule</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Probabilistic Finality</b></td>
+                    <td>Confidence increases as more blocks are added</td>
+                    <td>Bitcoin (PoW)</td>
+                    <td>Wait multiple confirmations (often 3-6+)</td>
+                </tr>
+                <tr>
+                    <td><b>Economic Finality</b></td>
+                    <td>Reversal is possible but economically punitive</td>
+                    <td>Ethereum (PoS)</td>
+                    <td>Wait until justified/finalized checkpoints</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Forks and Chain Reorganizations (Reorgs)</h3>
+        <p>
+            Sometimes two valid blocks are produced near the same time, temporarily creating two
+            competing chain tips. The network eventually converges on one tip and drops the other.
+            When this happens, some recent transactions can move from "confirmed" back to
+            "pending" until included again.
+        </p>
+
+        <ol>
+            <li>Two miners/validators produce competing blocks at similar times.</li>
+            <li>Different nodes see different tips first due to network latency.</li>
+            <li>A longer/heavier chain emerges based on protocol fork-choice rules.</li>
+            <li>The losing branch is orphaned, causing a short reorg.</li>
+            <li>Merchants wait deeper confirmations for high-value settlement.</li>
+        </ol>
+
+        <details>
+            <summary><b>&#x1F4A1; Practical Confirmation Policy</b></summary>
+            <p>
+                Many services use <b>risk-based confirmations</b>: low-value deposits may clear quickly,
+                while high-value transfers require deeper confirmation depth. Finality policy is part
+                of operational security, not just protocol design.
+            </p>
+        </details>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- SCALING -->
+    <section id="scaling">
+        <h2>&#x1F4C8; Scaling, Layer 2, and Fee Markets</h2>
+
+        <p>
+            Blockchains cannot maximize <b>decentralization</b>, <b>security</b>, and
+            <b>throughput</b> all at once. This tradeoff is commonly called the
+            <mark>blockchain trilemma</mark>.
+        </p>
+
+        <h3>Common Scaling Approaches</h3>
+        <table border="1" cellpadding="8" cellspacing="0" summary="Layer 1 and Layer 2 scaling options and tradeoffs">
+            <thead>
+                <tr>
+                    <th scope="col">Approach</th>
+                    <th scope="col">How It Scales</th>
+                    <th scope="col">Main Tradeoff</th>
+                    <th scope="col">Examples</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>L1 Bigger Blocks</b></td>
+                    <td>More transactions directly on base chain</td>
+                    <td>Higher hardware requirements for nodes</td>
+                    <td>High-throughput L1 designs</td>
+                </tr>
+                <tr>
+                    <td><b>Rollups (L2)</b></td>
+                    <td>Batch transactions off-chain, settle proofs/data on L1</td>
+                    <td>Extra complexity and bridge assumptions</td>
+                    <td>Optimistic and ZK rollups</td>
+                </tr>
+                <tr>
+                    <td><b>State Channels</b></td>
+                    <td>Many off-chain updates, occasional on-chain settlement</td>
+                    <td>Best for repeated interactions between participants</td>
+                    <td>Lightning Network</td>
+                </tr>
+                <tr>
+                    <td><b>Sidechains</b></td>
+                    <td>Separate chain connected through bridge</td>
+                    <td>Security depends on sidechain validator set</td>
+                    <td>Various EVM sidechains</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Why Fees Spike</h3>
+        <p>
+            Fees are a <b>market</b>. When demand for block space exceeds supply, users outbid each other.
+            In UTXO systems this is often sat/vByte bidding; in Ethereum it includes a base fee plus priority fee.
+        </p>
+
+        <ul>
+            <li>High demand period: NFT mints, memecoin launches, liquidations, major market moves</li>
+            <li>Low demand period: off-peak hours or calm market conditions</li>
+            <li>User strategy: estimate urgency and avoid overpaying for non-urgent transfers</li>
+        </ul>
+
+        <blockquote>
+            <p>
+                <em>Protocol mastery means understanding not just how transactions work, but why they
+                succeed, fail, or get expensive under real network conditions.</em>
+            </p>
+        </blockquote>
+    </section>
+
+    <br>
+    <hr>
+
     <!-- PAGE NAVIGATION -->
     <p>
         <a href="history.html">&larr; Previous: History</a> &nbsp;|&nbsp;
@@ -513,5 +648,33 @@
         </p>
     </footer>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#x1F319;</span>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+    </button>
+    <div class="scroll-progress"></div>
+
+    <script>
+        (function() {
+            var toggle = document.querySelector('.theme-toggle');
+            var html = document.documentElement;
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark') html.classList.add('dark');
+            else if (saved === 'light') html.classList.add('light');
+            toggle.addEventListener('click', function() {
+                var isDark = html.classList.contains('dark') ||
+                    (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                html.classList.remove('dark', 'light');
+                html.classList.add(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            });
+            var bar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', function() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            });
+        })();
+    </script>
 </body>
 </html>

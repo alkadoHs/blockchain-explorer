@@ -7,9 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <title>BlockchainExplorer - Quiz</title>
-    <style>
-        * { font-family: 'Inter', sans-serif; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -484,6 +482,32 @@
         <br>
         <hr>
 
+        <!-- ===== SECTION 7: EXPERT CHALLENGE ===== -->
+        <fieldset>
+            <legend><b>&#x1F9E0; Section 7: Expert Challenge</b></legend>
+
+            <br>
+
+            <label for="q29"><b>Question 29:</b> Explain the difference between <em>confirmation</em> and <em>finality</em>. Why does this distinction matter for large payments?</label>
+            <br>
+            <textarea id="q29" name="q29" rows="5" cols="70" placeholder="Write your answer here..."></textarea>
+
+            <br><br>
+
+            <label for="q30"><b>Question 30:</b> A protocol offers 250% APY. List three due-diligence checks you would perform before trusting it.</label>
+            <br>
+            <textarea id="q30" name="q30" rows="5" cols="70" placeholder="Write your answer here..."></textarea>
+
+            <br><br>
+
+            <label for="q31"><b>Question 31:</b> Compare one Layer 1 scaling approach with one Layer 2 approach. What tradeoff does each make?</label>
+            <br>
+            <textarea id="q31" name="q31" rows="5" cols="70" placeholder="Write your answer here..."></textarea>
+        </fieldset>
+
+        <br>
+        <hr>
+
         <!-- ===== STUDENT INFO ===== -->
         <fieldset>
             <legend><b>&#x1F393; Student Information</b></legend>
@@ -622,6 +646,33 @@
                 <li>True ownership means holding your own private keys</li>
             </ul>
         </details>
+
+        <br>
+
+        <details>
+            <summary><b>Click to reveal Section 7 guidance (Expert Challenge)</b></summary>
+            <p><b>Q29 should mention:</b></p>
+            <ul>
+                <li>Confirmations increase confidence over time, but finality refers to practical irreversibility</li>
+                <li>High-value transfers need stronger settlement guarantees</li>
+                <li>Reorg risk decreases with depth/finality checkpoints</li>
+            </ul>
+
+            <p><b>Q30 should mention at least three checks:</b></p>
+            <ul>
+                <li>Tokenomics and unlock schedule</li>
+                <li>Audit quality and code transparency</li>
+                <li>Admin key permissions and governance control</li>
+                <li>On-chain liquidity depth and concentration</li>
+            </ul>
+
+            <p><b>Q31 should compare:</b></p>
+            <ul>
+                <li>L1 throughput increase vs L2 rollup/channel style scaling</li>
+                <li>Decentralization/security assumptions for each approach</li>
+                <li>Fee, UX, and bridge complexity tradeoffs</li>
+            </ul>
+        </details>
     </section>
 
     <br>
@@ -698,5 +749,33 @@
         </p>
     </footer>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#x1F319;</span>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+    </button>
+    <div class="scroll-progress"></div>
+
+    <script>
+        (function() {
+            var toggle = document.querySelector('.theme-toggle');
+            var html = document.documentElement;
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark') html.classList.add('dark');
+            else if (saved === 'light') html.classList.add('light');
+            toggle.addEventListener('click', function() {
+                var isDark = html.classList.contains('dark') ||
+                    (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                html.classList.remove('dark', 'light');
+                html.classList.add(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            });
+            var bar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', function() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            });
+        })();
+    </script>
 </body>
 </html>

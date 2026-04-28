@@ -7,9 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <title>BlockchainExplorer - Mining</title>
-    <style>
-        * { font-family: 'Inter', sans-serif; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -53,6 +51,8 @@
             <li><a href="#mining-rewards">Mining Rewards &amp; Economics</a></li>
             <li><a href="#energy-debate">The Energy Debate</a></li>
             <li><a href="#pos-alternative">The Proof of Stake Alternative</a></li>
+            <li><a href="#operations">Mining Operations in the Real World</a></li>
+            <li><a href="#risks">Network Risks and Centralization Pressure</a></li>
         </ul>
     </nav>
 
@@ -471,6 +471,120 @@ Attempt 4,291,842: nonce = 4291841
     <br>
     <hr>
 
+    <!-- OPERATIONS -->
+    <section id="operations">
+        <h2>&#x1F3ED; Mining Operations in the Real World</h2>
+
+        <p>
+            Modern mining is an industrial operation, not a hobby for most participants.
+            Profitability depends on tight control of costs, uptime, and hardware efficiency.
+        </p>
+
+        <h3>Operational Stack</h3>
+        <table border="1" cellpadding="8" cellspacing="0" summary="Real-world components of a mining operation">
+            <thead>
+                <tr>
+                    <th scope="col">Layer</th>
+                    <th scope="col">What It Includes</th>
+                    <th scope="col">Failure Impact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Power</b></td>
+                    <td>Grid contracts, transformer capacity, load balancing</td>
+                    <td>Outage means immediate revenue loss</td>
+                </tr>
+                <tr>
+                    <td><b>Cooling</b></td>
+                    <td>Airflow design, immersion, thermal monitoring</td>
+                    <td>Heat damage reduces ASIC lifespan</td>
+                </tr>
+                <tr>
+                    <td><b>Connectivity</b></td>
+                    <td>Redundant internet links to pool endpoints</td>
+                    <td>Latency/stale shares reduce payouts</td>
+                </tr>
+                <tr>
+                    <td><b>Firmware &amp; Fleet Mgmt</b></td>
+                    <td>ASIC tuning profiles, health dashboards, alerts</td>
+                    <td>Bad tuning increases failures and energy waste</td>
+                </tr>
+                <tr>
+                    <td><b>Treasury</b></td>
+                    <td>When to hold BTC vs sell for operating expenses</td>
+                    <td>Poor treasury timing can erase operating gains</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Simplified Break-Even Model</h3>
+        <p>
+            A rough daily profit estimate can be expressed as:
+            <code>Profit = Mining Revenue - (Electricity + Hosting + Repairs + Pool Fees)</code>
+        </p>
+        <p>
+            The most sensitive variable is usually <b>energy price per kWh</b>.
+            Even efficient hardware can become unprofitable when electricity cost rises.
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- RISKS -->
+    <section id="risks">
+        <h2>&#x26A0; Network Risks and Centralization Pressure</h2>
+
+        <p>
+            Mining secures the chain, but it also introduces concentration risks when too much
+            hash power, pool coordination, or hardware supply is controlled by too few actors.
+        </p>
+
+        <h3>Key Risk Areas</h3>
+        <ul>
+            <li><b>Pool concentration:</b> a few pools controlling large hash share increases censorship risk</li>
+            <li><b>ASIC supply concentration:</b> dependence on limited manufacturers creates systemic bottlenecks</li>
+            <li><b>Jurisdiction concentration:</b> policy changes in one region can disrupt global hashrate</li>
+            <li><b>MEV and block-template control:</b> external actors influencing which transactions are prioritized</li>
+        </ul>
+
+        <table border="1" cellpadding="8" cellspacing="0" summary="Mitigations for mining centralization and systemic risk">
+            <thead>
+                <tr>
+                    <th scope="col">Risk</th>
+                    <th scope="col">Mitigation Direction</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pool centralization</td>
+                    <td>Encourage miner distribution, transparent pool policies, diversified pool participation</td>
+                </tr>
+                <tr>
+                    <td>Geographic concentration</td>
+                    <td>Deploy in multiple energy markets and jurisdictions</td>
+                </tr>
+                <tr>
+                    <td>Hardware chokepoints</td>
+                    <td>Multi-vendor procurement and lifecycle planning</td>
+                </tr>
+                <tr>
+                    <td>Template censorship</td>
+                    <td>Open block construction ecosystems and policy transparency</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            Expert perspective: decentralization is not a one-time property. It must be
+            continuously measured and defended as market structure changes.
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
     <!-- PAGE NAVIGATION -->
     <p>
         <a href="cryptocurrencies.html">&larr; Previous: Cryptocurrencies</a> &nbsp;|&nbsp;
@@ -498,5 +612,33 @@ Attempt 4,291,842: nonce = 4291841
         </p>
     </footer>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#x1F319;</span>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+    </button>
+    <div class="scroll-progress"></div>
+
+    <script>
+        (function() {
+            var toggle = document.querySelector('.theme-toggle');
+            var html = document.documentElement;
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark') html.classList.add('dark');
+            else if (saved === 'light') html.classList.add('light');
+            toggle.addEventListener('click', function() {
+                var isDark = html.classList.contains('dark') ||
+                    (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                html.classList.remove('dark', 'light');
+                html.classList.add(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            });
+            var bar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', function() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            });
+        })();
+    </script>
 </body>
 </html>

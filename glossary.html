@@ -1,4 +1,4 @@
-scp *.html root@zakulike.com:/var/www/htm1.kadolab.com/scp *.html root@zakulike.com:/var/www/htm1.kadolab.com/<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,9 +7,7 @@ scp *.html root@zakulike.com:/var/www/htm1.kadolab.com/scp *.html root@zakulike.
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <title>BlockchainExplorer - Glossary</title>
-    <style>
-        * { font-family: 'Inter', sans-serif; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -60,6 +58,7 @@ scp *.html root@zakulike.com:/var/www/htm1.kadolab.com/scp *.html root@zakulike.
             <a href="#letter-n"><b>N</b></a> &nbsp;
             <a href="#letter-o"><b>O</b></a> &nbsp;
             <a href="#letter-p"><b>P</b></a> &nbsp;
+            <a href="#letter-r"><b>R</b></a> &nbsp;
             <a href="#letter-s"><b>S</b></a> &nbsp;
             <a href="#letter-t"><b>T</b></a> &nbsp;
             <a href="#letter-v"><b>V</b></a> &nbsp;
@@ -363,6 +362,26 @@ scp *.html root@zakulike.com:/var/www/htm1.kadolab.com/scp *.html root@zakulike.
 
     <hr>
 
+    <!-- R -->
+    <section id="letter-r">
+        <h2>R</h2>
+        <dl>
+            <dt><b>Reorg (Chain Reorganization)</b></dt>
+            <dd>A short rewrite of recent blocks when the network converges on a different valid chain tip. <a href="how-it-works.html#finality">Learn more &rarr;</a></dd>
+
+            <dt><b>Rollup</b></dt>
+            <dd>A Layer 2 scaling system that executes transactions off-chain and posts compressed data/proofs to a Layer 1 chain.</dd>
+
+            <dt><b>RPC (Remote Procedure Call)</b></dt>
+            <dd>The interface wallets and apps use to communicate with blockchain nodes and send/read on-chain data.</dd>
+
+            <dt><b>Rug Pull</b></dt>
+            <dd>A fraud pattern where project insiders suddenly remove liquidity or abandon a token after attracting user funds.</dd>
+        </dl>
+    </section>
+
+    <hr>
+
     <!-- S -->
     <section id="letter-s">
         <h2>S</h2>
@@ -477,5 +496,33 @@ scp *.html root@zakulike.com:/var/www/htm1.kadolab.com/scp *.html root@zakulike.
         </p>
     </footer>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#x1F319;</span>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+    </button>
+    <div class="scroll-progress"></div>
+
+    <script>
+        (function() {
+            var toggle = document.querySelector('.theme-toggle');
+            var html = document.documentElement;
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark') html.classList.add('dark');
+            else if (saved === 'light') html.classList.add('light');
+            toggle.addEventListener('click', function() {
+                var isDark = html.classList.contains('dark') ||
+                    (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                html.classList.remove('dark', 'light');
+                html.classList.add(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            });
+            var bar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', function() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            });
+        })();
+    </script>
 </body>
 </html>

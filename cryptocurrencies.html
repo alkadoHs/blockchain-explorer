@@ -7,9 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <title>BlockchainExplorer - Cryptocurrencies</title>
-    <style>
-        * { font-family: 'Inter', sans-serif; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -53,6 +51,8 @@
             <li><a href="#tokens-vs-coins">Tokens vs Coins</a></li>
             <li><a href="#comparison">Side-by-Side Comparison</a></li>
             <li><a href="#how-to-buy">How to Buy Crypto</a></li>
+            <li><a href="#tokenomics">Tokenomics Deep Dive</a></li>
+            <li><a href="#research-framework">Research Framework &amp; Red Flags</a></li>
         </ul>
     </nav>
 
@@ -468,6 +468,131 @@
     <br>
     <hr>
 
+    <!-- TOKENOMICS -->
+    <section id="tokenomics">
+        <h2>&#x1F4C9; Tokenomics Deep Dive</h2>
+
+        <p>
+            <b>Tokenomics</b> means the economic design of a crypto asset: issuance, supply,
+            utility, incentives, and value capture. Many projects fail because the economics are weak,
+            even when the technology is solid.
+        </p>
+
+        <table border="1" cellpadding="8" cellspacing="0" summary="Tokenomics checklist for evaluating crypto assets">
+            <caption><b>Tokenomics Checklist</b></caption>
+            <thead>
+                <tr>
+                    <th scope="col">Dimension</th>
+                    <th scope="col">What to Check</th>
+                    <th scope="col">Why It Matters</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Supply Model</b></td>
+                    <td>Fixed cap, inflationary, deflationary, burn mechanisms</td>
+                    <td>Controls long-term scarcity and dilution risk</td>
+                </tr>
+                <tr>
+                    <td><b>Emission Schedule</b></td>
+                    <td>Linear unlock, cliff unlocks, halving-style emission</td>
+                    <td>Large unlocks can create heavy sell pressure</td>
+                </tr>
+                <tr>
+                    <td><b>Distribution</b></td>
+                    <td>Team, treasury, ecosystem, community share</td>
+                    <td>Concentration increases governance and market risk</td>
+                </tr>
+                <tr>
+                    <td><b>Utility</b></td>
+                    <td>Gas, governance, collateral, staking, fee rebates</td>
+                    <td>No real utility often means speculative-only demand</td>
+                </tr>
+                <tr>
+                    <td><b>Value Accrual</b></td>
+                    <td>How protocol revenue flows (if at all) to token holders</td>
+                    <td>Separates usage growth from token price narrative</td>
+                </tr>
+                <tr>
+                    <td><b>Governance Design</b></td>
+                    <td>Who controls upgrades, treasury, and parameter changes</td>
+                    <td>Defines whether decentralization is real or cosmetic</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Common On-Chain Metrics</h3>
+        <ul>
+            <li><b>Active addresses:</b> rough proxy for engagement (can be gamed)</li>
+            <li><b>Transaction fees:</b> direct signal of demand for block space</li>
+            <li><b>Total Value Locked (TVL):</b> capital committed to DeFi protocols</li>
+            <li><b>Staking ratio:</b> percent of supply securing the network</li>
+            <li><b>Developer activity:</b> frequency and quality of code updates</li>
+        </ul>
+    </section>
+
+    <br>
+    <hr>
+
+    <!-- RESEARCH FRAMEWORK -->
+    <section id="research-framework">
+        <h2>&#x1F50E; Research Framework &amp; Red Flags</h2>
+
+        <p>
+            Use this professional workflow before trusting a project, using a protocol,
+            or allocating capital.
+        </p>
+
+        <h3>5-Step Due Diligence Workflow</h3>
+        <ol>
+            <li><b>Read primary docs:</b> whitepaper, docs, and tokenomics page.</li>
+            <li><b>Check code and audits:</b> active repositories, external security reviews.</li>
+            <li><b>Validate on-chain behavior:</b> token holders, unlock wallet movements, treasury activity.</li>
+            <li><b>Evaluate market structure:</b> liquidity depth, exchange concentration, derivatives exposure.</li>
+            <li><b>Assess governance risk:</b> admin keys, upgrade controls, emergency pause permissions.</li>
+        </ol>
+
+        <h3>Red Flags That Often Precede Failures</h3>
+        <table border="1" cellpadding="8" cellspacing="0" summary="Critical cryptocurrency red flags for risk management">
+            <thead>
+                <tr>
+                    <th scope="col">Red Flag</th>
+                    <th scope="col">Risk Signal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Anonymous team + no reputable auditors</td>
+                    <td>Limited accountability and unknown code quality</td>
+                </tr>
+                <tr>
+                    <td>Very high APY with unclear revenue source</td>
+                    <td>Often unsustainable or reflexive incentive loops</td>
+                </tr>
+                <tr>
+                    <td>Large token unlock in near future</td>
+                    <td>Potential dilution and concentrated sell pressure</td>
+                </tr>
+                <tr>
+                    <td>Upgradeable contracts with single admin key</td>
+                    <td>Centralized control and governance attack surface</td>
+                </tr>
+                <tr>
+                    <td>Marketing-heavy narrative, weak technical docs</td>
+                    <td>Possible mismatch between hype and fundamentals</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <b>Reality check:</b> In crypto, narrative can move faster than fundamentals.
+            A disciplined research process is your strongest edge.
+        </p>
+    </section>
+
+    <br>
+    <hr>
+
     <!-- PAGE NAVIGATION -->
     <p>
         <a href="how-it-works.html">&larr; Previous: How It Works</a> &nbsp;|&nbsp;
@@ -495,5 +620,33 @@
         </p>
     </footer>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#x1F319;</span>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+    </button>
+    <div class="scroll-progress"></div>
+
+    <script>
+        (function() {
+            var toggle = document.querySelector('.theme-toggle');
+            var html = document.documentElement;
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark') html.classList.add('dark');
+            else if (saved === 'light') html.classList.add('light');
+            toggle.addEventListener('click', function() {
+                var isDark = html.classList.contains('dark') ||
+                    (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                html.classList.remove('dark', 'light');
+                html.classList.add(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            });
+            var bar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', function() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            });
+        })();
+    </script>
 </body>
 </html>
